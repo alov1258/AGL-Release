@@ -471,13 +471,15 @@ The dot on a race's tab shows how it is: **green** for running, **amber** if the
 
 <img src="../img/screens/hub.hub-the-window-a-race-tab.png" alt="" width="900">The buttons on a race's tab are:
 
-- **Pop** shows this race's AGL window. It is grey while the window is shown, but it still works, because the window may be behind others. Double-clicking the race's tab does the same.
+- **Pop** <img src="../img/icons/aglShow.png" alt="" class="inline-icon" height="18"> shows this race's AGL window. It is grey while the window is shown, but it still works, because the window may be behind others. Double-clicking the race's tab does the same. When the race was stowed, Pop also shows again the other windows that were open at the time (the graphics, a torn-off Chats window, forms), where and as they were, stacked front to back as before. Windows closed before the stow stay closed. This lasts while the race is running: after the race is restarted only the main window comes up.
 
-- **Stow** puts all of this race's windows away. It is grey when they are already away. The hub's **Stow All** button does this for every race.
+- **Stow** <img src="../img/icons/aglHide.png" alt="" class="inline-icon" height="18"> puts all of this race's windows away. It is grey when they are already away. The hub's **Stow All** button does this for every race.
 
-- **qtVlm** starts qtVlm for this race. It appears when the race has qtVlm set up.
+- **Stow All** <img src="../img/icons/stowAll.png" alt="" class="inline-icon" height="18"> puts away this race's AGL windows and minimises its qtVlm, as the hub's **Stow All** does for every race.
 
-- **qtVlm Pop** brings this race's qtVlm to the front, restoring it first if it is minimised. **qtVlm Stow** minimises it. They work once the race has told the hub which qtVlm is its own, and follow the real state of the window if you move it yourself. They are not shown on macOS.
+- **qtVlm** <img src="../img/icons/qtVlm.png" alt="" class="inline-icon" height="18"> starts qtVlm for this race. It appears when the race has qtVlm set up.
+
+- **qtVlm Pop** <img src="../img/icons/qtVlmShow.png" alt="" class="inline-icon" height="18"> brings this race's qtVlm to the front, restoring it first if it is minimised. **qtVlm Stow** <img src="../img/icons/qtVlmHide.png" alt="" class="inline-icon" height="18"> minimises it. They work once the race has told the hub which qtVlm is its own, and follow the real state of the window if you move it yourself. They are not shown on macOS.
 
 - **Stop** closes the race as its Quit does, and saves first. If it has not closed after 10 seconds the status says "Not stopping - use Kill", and the race is asked for a thread dump.
 
@@ -507,11 +509,11 @@ Click **Add Race** (or **File &gt; Add Race...**) and the race folder chooser op
 
 - Select one or more race folders (hold Ctrl or Shift to select several). To make a new race folder, type its name in the **New folder name** box and click **Create Folder**.
 
-- A folder that already has an AGL running in it is grey. You cannot start a second AGL in it: if you choose it, AGL says so and you choose again. If you choose several and some are already running, those are left out and AGL tells you which.
+- A folder that already has an AGL running in it is grey. You cannot start a second AGL in it: if you choose it, AGL says so and you choose again. If you choose several and some are already running, those are left out and AGL tells you which. If the hub believes a race is running when it has ended or crashed, the hub checks every 10 seconds that each race it thinks is running still has its process, and takes it off the running races if the process has gone (or is not AGL). The folder is then free again within about 10 seconds, with nothing for you to do. A line goes to the hub log.
 
 <img src="../img/screens/launcher.launcher-agl-is-already-running-in-this-folder.png" alt="" width="534"> <img src="../img/manual/image49.png" alt="" width="257">
 
-- **Open** starts AGL in each folder you selected. On each race's Parameters tab the **Apply** button is then available for you to press when you are ready.
+- **Launch** starts AGL in each folder you selected. On each race's Parameters tab the **Apply** button is then available for you to press when you are ready.
 
 - **Start** starts AGL in each folder and presses **Apply** for you, as soon as the race's window has appeared. Use it for races that are already set up.
 
@@ -613,7 +615,7 @@ If no login has been set when a race needs one, the hub asks for it then.
 
 **Changing user without closing the race.** Tick or clear **Use the hub login** in a running race and it gets a new token for the user now chosen, so you do not have to close the race. The DCs are loaded again (if you have edited the DCs, AGL asks the usual refresh question first), and the graphics window and the DC table show the new boat in their titles. If SailOnline does not give a token, the box goes back and a message says so. When a token is not given, Feedback and the hub log say why.
 
-**Use SOL in a running race.** Tick or clear **Use SOL** in a running race and the login changes at once, as **Use the hub login** does: the race gets a token for the user now chosen (SOL, or your own boat). If no token is given, the box goes back.
+**Use SOL in a running race.** Tick or clear **Use SOL** in a running race and the login changes at once, as **Use the hub login** does: the race gets a token for the user now chosen (SOL, or your own boat). Clearing **Use SOL** moves the race to the hub's login. If no token is given, the box goes back. When the hub registers you in a race and the race changes from the sol login to your own, **Use SOL** stays cleared, so the next start logs on as you.
 
 **AGL runs from the hub only.** If AGL is started any other way, it says "AGL must be started from the AGL hub" and ends.
 
@@ -630,24 +632,36 @@ Each row is a race:
 - **Start UTC** and **Start local** are the start time in UTC and in the computer's own time. **Time to start** counts down.
 - **Registered** says whether the hub's user is registered in the race.
 - **Race folder** is the name of the race folder the race is in, for example Race_1.
-- **Register?** and **Ignore?** are the boxes you tick, then click **Apply**.
+- **Register?** and **Ignore?** are the boxes you tick. They act at once: there is no Apply button.
 
 A row is light green when registration is open, light purple when it is not open yet and light red when it is closed. A closed race that you are registered in and have AGL running in is light green, also when it is running under another hub.
 
-**Registering.** Tick **Register?**. The race folder chooser opens at once. A folder already used by another race is greyed out, because one folder can serve only one race. Then click **Apply**.
+**Registering.** Tick **Register?**. The race folder chooser opens at once. A folder already used by another race is greyed out, because one folder can serve only one race. The chooser's **Start** and **Launch** start AGL in the folder you choose, as **Add Race** does, and apply the registration to that folder at the same time: the race id is set, and you are registered at once if the race is open, otherwise the race is queued and you are registered when it opens. **Start** also presses **Apply** on the race's Parameters tab when it is ready. **Launch** does not, so you press **Apply** there yourself.
 
 - If registration is open, you are registered at once, the folder gets the race id and the race starts. If the race has more than one boat, you choose the boat.
-- If registration is not open yet, the race is queued. The folder gets the race, with **Use SOL** ticked, so you can look at the race. When registration opens the hub registers you, and the race unticks Use SOL and logs on as you. Untick **Register?** and click **Apply** to cancel a queued race.
-- A timed race starts when you register, so the hub registers you when the race starts. When your boat finishes, the hub registers the race again so that you can sail it again.
+- If registration is not open yet, the race is queued. The folder gets the race, with **Use SOL** ticked, so you can look at the race. When registration opens the hub registers you, and the race unticks Use SOL and logs on as you. Untick **Register?** to cancel a queued race: it comes off the queue at once.
+- A race that starts when you register is registered by the hub when the race starts. When your boat finishes, the hub registers the race again so that you can sail it again.
 - **Register?** is not available for a race you are already registered in, or for a closed race.
 
-**Ignoring.** Tick **Ignore?** and click **Apply** to take a race out of the way. A race you are registered in is retired, and its race folder is free again. Un-tick Ignore and Apply to let the hub find the registration again.
+**Ignoring.** Tick **Ignore?** to take a race out of the way. A race you are registered in is retired, and its race folder is free again. Un-tick **Ignore?** to let the hub find the registration again.
 
 A race you are registered in always shows **Registered** as Yes. The hub finds out from the race folders (a folder set up for the race with **Use SOL** off) and, for an open race, from the SailOnline register page, and remembers it. This includes a race you registered on the SailOnline website yourself. A race that starts in a race folder set up for it (for example from **Add Race**, with **Use SOL** off) is shown as registered, with that folder, as soon as its first weather download comes. A race folder serves one race: when a folder runs a different race, it is taken off the race it was registered for. A race you retired with **Ignore** and then run again is registered again. A race folder is free again after its race has gone from the list and the hub has been restarted.
 
-A race that starts with **Use SOL** ticked while its registration is open is ticked as **Register?** for that race folder. Click **Apply** to register.
+A race that starts with **Use SOL** ticked while its registration is open is shown with **Register?** ticked for that race folder.
 
 The tab's title has an orange dot while any race is not yet registered, queued or ignored. Register or ignore every race and the dot goes.
+
+After a registration the hub waits up to about 70 seconds for SailOnline to give the token, because the site can be slow to take a registration. The hub does not register by itself when a race is refused a token: only the **Register?** tick registers.
+
+
+
+**Race details.** Click a race to select its row: the whole row is drawn darker than its status colour and stays so until another row is clicked, also when the list is read again. Double-click a race (not on the **Register?** and **Ignore?** boxes, which a double-click only ticks), or right-click it and choose **Info...**, to open the Info window. It does not stop you using the hub. It shows the race's own page from the SailOnline website: the race name, the logo or picture, the description, the race number, the INFO and PARTICULARS links (a click opens the page or the PDF in the browser, and the address shows as a tooltip over a link), the boat, the weather update times and the ranking line. Under it the window says when the race starts (in UTC and in the computer's own time) and whether registration is open, not open yet or closed. It opens at the mouse and has a **Close** button. The text can be selected and copied with the right-click menu. While the page is being fetched it says "Loading the race details...".
+
+<img src="../img/screens/hub.race-info.png" alt="" width="630">
+
+
+
+<img src="../img/screens/hub.race-info2.png" alt="" width="630">
 
 No dialogs pop up for new races. Problems (no SOL login, registration failed, the hub gave up after 3 tries) show in the line under the table and in the hub log. Registration always uses the hub's login: if you sail a boat for someone else, they register on their own computer. Races whose registration closed after they started are never offered.
 
@@ -711,6 +725,8 @@ The hub and every race window have a **Help** menu.
 
 The pages open in your web browser. They are installed with AGL, in the **docs** folder of the Java25 folder, and are shown from your own computer, so they work without the internet and always match the AGL you are running. If that folder is not there, AGL opens the same pages on the web instead. The pages are in the language of the window, if there is a translation, and in English if there is not.
 
+If Windows has no working default browser (the default browser setting is missing, or points to a browser that was removed), AGL looks for Firefox, then Chrome and then Edge in their normal install folders and opens the page in the first it finds. Only if none is found does it say that no browser was found.
+
 A race window asks the hub to open the page, so there is only ever one of each. If the page is already open in your browser, AGL tells you so instead of opening it again, and you find it among your browser tabs. Any page of the manual counts as the Manual: if you have browsed on to another chapter, **Manual** does not open it again.
 
 ##### Mailing Your Logs
@@ -733,8 +749,6 @@ If AGL cannot open a mail program, it says so and gives the name of the zip file
 
 <img src="../img/screens/hub.hub-help-no-mail-program-could-be-opened.png" alt="" width="700">
 
-If AGL cannot open an email program (for example, none is set up), or cannot open the folder, it shows a message with the place of the zip file and the address, so you can attach and send it yourself.
-
 Once happy with the layout, you are now ready for configuration.
 
 ## 2.4 Updating AGL
@@ -743,17 +757,15 @@ Each time AGL starts it checks whether a newer version has been released. If it 
 
 1.  If a newer version is available, AGL shows this dialog before it does anything else.
 
-<img src="../img/screens/launcher.launcher-an-update-is-available.png" alt="" width="902">
+<img src="../img/screens/launcher.launcher-an-update-is-available.png" alt="" width="500">
 
-- **Update Now** starts the update. It will also remove any Test install at the same time.
-
-- **Install as Test** will install AGL as a new install in a folder called Java25Test, and create a set of AGL25Test icons.
+- **Update Now** starts the update..
 
 - **Remind Me in a Week** closes the dialog and does not ask again for seven days.
 
 - **Not Now** closes the dialog and asks again the next time AGL starts.
 
-***Note:*** If you are running a Beta, the same update dialog appears. **Update Now** then updates the Beta only and does not touch any Production or Test install. Likewise, updating Production does not touch a Beta install.
+***Note:*** If you are running a Beta, the same update dialog appears. **Update Now** then updates the Beta only and does not touch any Production install. Likewise, updating Production does not touch a Beta install.
 
 A **patch** is a changed release of the version you already run. The dialog is then titled **AGL Patch Available** and says it is not a new version. It shows the build you run and the build released, for example *Build: 120 -> 123* (a ? where a build is not known), and asks *Apply the patch now?* The build number is also written in the Launcher console when AGL starts.
 

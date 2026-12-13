@@ -1,8 +1,92 @@
 # AGL 25 Release Notes
 
-AGL 25.5.X is another major release chain with a lot of new functionality. The focus of this has been to move waypoint files (now routes) and DCs into an SQLite database to preserve historic data, and allow comparison of current to past data in the graphics. There are several changes, with a significant number of button icon changes and buttons removed. Please read the release notes for what they are, and the User Manual for how to use them.
+AGL 25.6.X is another major release chain with a lot of new functionality. The focus of this has been to improve usability and the control of what is shown quickly. New tools such as the grib slider bar and the Leaderboard have been added to help with analysis. There are several changes, with a significant number of button icon changes and buttons removed. Please read the release notes for what they are, and the User Manual for how to use them.
 
-**Important**: Login in is now handled by the hub. On upgrade, you must enter your credentials into the hub and validate before starting any races. See [2.3.3.9 The SOL Login](manual/0200-installing-agl.md#2339-the-sol-login) and [3.1 Login & Race](manual/0300-configuration.md#31-login-race).
+## Version 25.6.5
+
+### Enhancements
+
+#### The graphics window
+
+1. A **grib slider bar** under the graphics toolbar shows the weather, and a boat on each shown trace, at a time you choose, with a slider, play, steps, a range and a frame list. See [5.3.5 The Grib Slider Bar](manual/0500-using-agl.md#535-the-grib-slider-bar).
+
+    a. **Follow boat** keeps the boat at the same place on the screen while the time moves.
+
+    b. **Show values** writes the date, TWA, SOG and TWS beside each boat.
+
+    c. Play pauses at the end of the last trace, and the bar remembers its settings.
+
+2. Members see **estimated weather fronts** (cold, warm and stationary), worked out from the NOAA temperature and wind, and they move with the grib time. See [5.3.6 Estimated Weather Fronts](manual/0500-using-agl.md#536-estimated-weather-fronts). The new **Weather fronts** box on the Parameters tab switches the temperature download on and off. See [3.9 Weather (GRIB)](manual/0300-configuration.md#39-weather-grib).
+
+3. A **Show weather** tick in View Options, and a button on the graphics toolbar, turn all the weather layers off and on together. See [5.3.2.1 View](manual/0500-using-agl.md#5321-view).
+
+4. A new **AIS form** lists the boats with an AIS tick and a filter, and holds the AIS boats, AIS traces, Show other boat names and Show other boats settings, which are no longer in View Options. The AIS boats can be switched on and off from the toolbar again, and a double-click centres a boat. See [5.3.4 The AIS Form](manual/0500-using-agl.md#534-the-ais-form).
+
+5. One button on the graphics toolbar takes off all the **Show** ticks in the Traces form and puts them back. See [5.4.1 Toolbar Icons](manual/0500-using-agl.md#541-toolbar-icons).
+
+6. The graphics window remembers its size and position, and the screen it was on. See [5.3.1.3 The Graphics Window](manual/0500-using-agl.md#5313-the-graphics-window).
+
+7. A new **Leaderboard** tab lists every boat of the race with its flag, an AIS tick, the Boat Data Table fields, a name filter and sortable columns, and a button for the race's leaderboard on the SailOnline website. See [5.7 The Leaderboard Tab](manual/0500-using-agl.md#57-the-leaderboard-tab).
+
+8. The camera button on the DC Checker tab now writes a zip of the Feedback text and the logs, with keys and passwords removed. See [5.1.5 Snapshot Button](manual/0500-using-agl.md#515-snapshot-button).
+
+#### Editing and checking DCs
+
+1. The DC Editor has a **Filter** button that takes out the DCs a Set would not send (repeats, DCs at the same time, DCs already past). Undo undoes it. See [6.6.2 The Toolbar](manual/0600-dc-data-table.md#662-the-toolbar).
+
+2. A new **PL Method** column in the DC Editor shows which method made each PL block and lets you choose another. A **Reset PL** button puts every block back to Auto. See [6.6.7 Choosing the PL Method](manual/0600-dc-data-table.md#667-choosing-the-pl-method).
+
+3. The Server recovery time on the Parameters tab can no longer be set below 10.25 seconds. See [3.6 Performance & Timing](manual/0300-configuration.md#36-performance-timing).
+
+#### Routes and waypoints
+
+1. Waypoint names no longer have to be different. A waypoint is known by its **ID**, shown in a new column. Copy route needs no prefix or suffix, and importing a route no longer asks about name clashes. See [5.5.1 The Routes and Waypoints Form](manual/0500-using-agl.md#551-the-routes-and-waypoints-form). The first start of the new hub copies the database and changes it, so an older hub cannot open it afterwards.
+
+2. Delete waypoint takes every selected waypoint, and deleting routes permanently warns about the waypoints left without a route. See [5.5.1.1 The Deleted Tab](manual/0500-using-agl.md#5511-the-deleted-tab).
+
+3. The Routes and waypoints form remembers the divider between its two parts. See [5.5.1 The Routes and Waypoints Form](manual/0500-using-agl.md#551-the-routes-and-waypoints-form).
+
+4. AGL makes a route, Course_&lt;race id&gt;, from the marks of the course, and marks the marks you pass. See [5.5.1.3 The Course Route](manual/0500-using-agl.md#5513-the-course-route).
+
+5. Every file chooser remembers the size you gave it. See [5.5.1 The Routes and Waypoints Form](manual/0500-using-agl.md#551-the-routes-and-waypoints-form).
+
+#### Messages and Chats
+
+1. Members can have the chat rooms translated: what you type is translated into the language of the room, and what others write is translated under their message. It uses a free Microsoft Azure Translator resource set up in the hub Messaging window. See [8.1.7 Translating Chat Messages](manual/0800-chats.md#817-translating-chat-messages).
+
+#### The NOAA grib
+
+1. The CFS forecast beyond 16 days is now available to members. See [7.1.1 CFS: Beyond 16 Days (Members Only)](manual/0700-noaa-server.md#711-cfs-beyond-16-days-members-only).
+
+#### The hub
+
+1. The Races tab has no Apply button any more: **Register?** and **Ignore?** act at once, and the race folder chooser's **Start** and **Launch** start the race. A race can be looked at with **Info...**, which shows its page from the SailOnline website. See [2.3.3.10 The Races Tab](manual/0200-installing-agl.md#23310-the-races-tab).
+
+2. **Pop** restores all the windows that were open when the race was stowed, not just the AGL window. See [2.3.3.4 Race Tabs](manual/0200-installing-agl.md#2334-race-tabs).
+
+3. **Install as Test** is no longer offered when an update is available. A test copy beside the production one caused database version problems. Use the beta channel to try a new version. See [2.4 Updating AGL](manual/0200-installing-agl.md#24-updating-agl).
+
+### Bug fixes – 25.6.5
+
+1. Buttons that need the weather or the boat no longer work before it is loaded, and the Open DC table button waits for the weather. See [5.1 DC Checker Tab](manual/0500-using-agl.md#51-dc-checker-tab).
+2. Export GPX in the Traces form works for every trace, not only DC checks and Sets. See [5.3.3.1 The Traces Form](manual/0500-using-agl.md#5331-the-traces-form).
+3. The DC Data Table no longer opens squeezed on high-resolution screens with a large font. It uses the chosen font size and scrolls sideways when it does not fit. See [6.2.1 The Control Panel](manual/0600-dc-data-table.md#621-the-control-panel).
+4. Clearing Use SOL in a running race now changes it to the hub's login, and Use SOL stays cleared after the hub registers you. Registration from the Races tab waits longer for the token. See [2.3.3.9 The SOL Login](manual/0200-installing-agl.md#2339-the-sol-login).
+5. The Routes and waypoints form no longer opens with the routes squeezed to one row.
+6. The isobar numbers and the H and L marks show again.
+7. current_grib.grb no longer has occasional single points with badly wrong wind in the later (1 degree) part of the forecast.
+8. NOAA weather beyond about 25 days (CFS) is now dated correctly. Before, the grib appeared to stop at about 25 days.
+9. On a very zoomed out chart the weather is now drawn over its whole area, not just part of it.
+10. Boat traces, our own included, no longer keep the movement from before the race start. They are cleared at the haulback and start from the start line. See [5.3.3.4 Boat Traces](manual/0500-using-agl.md#5334-boat-traces).
+11. Hiding the current trace now also hides its points and labels. See [5.3.3.1 The Traces Form](manual/0500-using-agl.md#5331-the-traces-form).
+12. WP On/Off is back on the graphics right-click menu (it was missing in 25.5.1). See [5.4.2 The Right Click Menu](manual/0500-using-agl.md#542-the-right-click-menu).
+13. Fixed a freeze when choosing between waypoints at the same spot (Edit, Add, Remove, Delete).
+14. While SailOnline is not answering, AGL shows one counting line instead of an error for every try. A DC whose delete failed is checked against the server's list and deleted again if it is still there. See [5.1.11 When SailOnline Does Not Answer](manual/0500-using-agl.md#5111-when-sailonline-does-not-answer).
+15. Routes and arrival times are now worked out from the boat's server time (where the boat really was, to the millisecond), not from the computer's clock, so they no longer start a few seconds ahead of the boat.
+16. Help opens the manual and release notes on Windows PCs whose default browser setting is broken. See [2.3.4.3 The Help Menu](manual/0200-installing-agl.md#2343-the-help-menu).
+17. A race that had ended, or crashed, but was still shown as running no longer blocks its race folder. The hub notices it and the race can be started again.
+18. AGL no longer shrinks its text to an unreadable size on screens short of height. With several screens it fits the screen the window opens on, and a shrunk size is no longer saved. A race window no longer takes two minutes to appear when started from the hub.
+19. A race that the hub registers again after your boat finishes now takes up the new registration at once and carries on without a restart of AGL. Before, it kept reading the finished boat while the hub registered it again every 30 seconds.
 
 ## Version 25.5.1
 
@@ -258,9 +342,7 @@ Items 1 to 3 are for members only.
 
 3. AGL remembers the hub and AGL window positions, and restores them on startup. A window whose size is wrong after it moves between screens of different scaling is repaired.
 
-4. The Timed Race toolbar wraps on narrow windows.
-
-5. Feedback now shows key information only. A new Logger tab holds the debug output. Logs are kept in `logger_<race>_current.txt` and rolled, and DC firing times can be logged to a file.
+4. Feedback now shows key information only. A new Logger tab holds the debug output. Logs are kept in `logger_<race>_current.txt` and rolled, and DC firing times can be logged to a file.
 
 ### Bug fixes – 25.4.1
 

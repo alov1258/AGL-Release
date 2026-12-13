@@ -2,7 +2,7 @@
 
 La scheda Chat di AGL replica le chat di SOL. Inoltre ha stanze Pushover e Telegram che ti inviano messaggi sugli eventi principali come BBQ, boe mancate e arrivo del Wx, e Telegram ti permette di rispondere dal telefono. Quando AGL avvia le chat per la prima volta, si apre con le stanze Pushover e inglese impostate.
 
-La scheda Chat è solo per i membri.
+La scheda Chat è solo per i membri. Non può essere scelta finché non è arrivato dal server l'elenco delle stanze di chat.
 
 <img src="../img/screens/main.chats.png" alt="">
 
@@ -55,7 +55,7 @@ Il tasto destro nell'elenco dei messaggi dà **Rispondi a** *nome* (per primo ne
 
    <img src="../img/screens/po.application.png" alt="">
 
-2. Nell'hub, apri il menu **Messaggi**. La finestra ha tre schede: **Pushover**, **Telegram** e **Messaggi**. Parti dalla scheda **Pushover**. La finestra può restare aperta mentre lavori. Le modifiche vengono salvate un attimo dopo l'ultimo tasto e inviate a ogni regata in esecuzione, quindi ogni regata usa gli stessi dati Pushover.
+2. Nell'hub, apri il menu **Messaggi**. La finestra ha quattro schede: **Pushover**, **Telegram**, **Messaggi** e **Traduci**. Parti dalla scheda **Pushover**. La finestra può restare aperta mentre lavori. Le modifiche vengono salvate un attimo dopo l'ultimo tasto e inviate a ogni regata in esecuzione, quindi ogni regata usa gli stessi dati Pushover.
 
    <img src="../img/screens/hub.menu-bar.png" alt="" width="600">
 
@@ -169,7 +169,6 @@ Puoi anche inviare comandi ad AGL per controllare la tua barca. I comandi inizia
 | `CC` *gradi* | Imposta una rotta |
 | `TT` *gradi* | Imposta un TWA |
 | `CP` / `TP` *gradi* | Come `CC` e `TT`, con perdita di prestazioni |
-| `PS` | Ferma l'AP |
 | `STATUS` | La barca adesso |
 | `HELP` | L'elenco dei comandi |
 
@@ -219,3 +218,51 @@ Al termine, digita [**sim off**](0900-simulator.md#95-i-comandi) nella casella *
 #### 8.1.6.3 Linea di Arrivo Mancata
 
 La prova della linea di arrivo è simile a quella delle boe di mare mancate. Imposta la barca sul tratto che porta all'arrivo e ripeti le prove delle boe di mare mancate. Puoi anche spostare l'arrivo per adattarlo alle tue condizioni di vento.
+
+### 8.1.7 Traduzione dei Messaggi di Chat
+
+Ogni stanza di chat SOL ha una casella **Traduci** accanto a **Unisci** (le stanze Pushover e Telegram non l'hanno). Spuntata, ciò che scrivi nella tua lingua viene tradotto nella lingua della stanza quando premi **Invia** la prima volta. Il nome della stanza decide la lingua (English, Nederlands, Italiano, Francais, Deutsch e così via). Una stanza che non è una lingua (SailTalk) non può essere spuntata, e la casella è grigia quando la traduzione non è stata impostata nell'hub. La tua lingua è quella scelta nel menu **Lingua**.
+
+- La traduzione compare nella casella di inserimento, così puoi leggerla e modificarla. Premi di nuovo **Invia** per pubblicarla. Premi **Esc** per riavere il tuo testo originale.
+- I messaggi scritti dagli altri nella stanza vengono mostrati come prima, con una traduzione in verde corsivo nella tua lingua sotto di essi. Gli ultimi 20 messaggi vengono tradotti quando la stanza viene aperta. In una stanza della tua lingua, anche un messaggio che sembra scritto in un'altra lingua (per esempio francese scritto in una stanza inglese) viene tradotto. I messaggi brevi e gli indirizzi web non vengono inviati per la traduzione, e non viene mostrata alcuna riga quando Azure trova che il messaggio è già nella tua lingua.
+- La spunta viene conservata per ogni stanza, nel file ini della regata.
+
+**Impostare la traduzione (l'hub).** La traduzione è fatta da Microsoft Azure, quindi il testo della chat viene inviato ad Azure. In una stanza della tua lingua vengono inviati solo i messaggi che sembrano stranieri, quindi i messaggi normali non consumano la quota gratuita. Nella finestra **Messaggi** dell'hub, apri la scheda **Traduci**.
+
+<img src="../img/screens/hub.hub-messaging-translate.png" alt="" width="600">
+
+1. Crea una risorsa gratuita Azure Translator (il livello F0 dà 2 milioni di caratteri al mese). Deve essere una risorsa **Translator**: una risorsa Speech o Foundry dà l'errore 401. Lo fai una sola volta, sul sito di Azure:
+
+    **a.** Vai su **portal.azure.com** e accedi con un account Microsoft. Se non hai un account Azure, creane uno prima. Un nuovo account può chiedere una carta di pagamento per confermare chi sei. Il livello F0 (gratuito) non addebita nulla, e si ferma al suo limite senza fatturarti.
+
+    **b.** Scrivi **Translator** nella casella di ricerca in alto nel portale e scegli **Translator** dall'elenco dei servizi. <img src="../img/screens/azure-find-translator.png" alt="" width="700">
+
+    **c.** Non scegliere una risorsa Speech o Foundry. Fai clic su **Create**. <img src="../img/screens/azure-select-translator.png" alt="" width="700">
+
+    **d.** Nella scheda **Basics** di **Create Translator**, compila:
+
+    - **Subscription**: la tua sottoscrizione Azure.
+    - **Resource group**: scegli un gruppo esistente, oppure fai clic su **Create new** e dagli un nome.
+    - **Region**: scegli un'area vicina a te (l'immagine usa Australia East). Annotala. Azure la mostra poi in minuscolo e senza spazi, per esempio `australiaeast`, e AGL la vuole in quella forma.
+    - **Name**: un nome qualsiasi che nessun altro ha usato, per esempio AGL.
+    - **Pricing tier**: **Free F0 (Up to 2M characters translated per month)**.
+
+    <img src="../img/screens/azure-create-translator.png" alt="" width="700">
+
+    **e.** Fai clic su **Review + create**, controlla il riepilogo, poi fai clic su **Create**. Attendi **Your deployment is complete**, poi fai clic su **Go to resource**.
+
+    <img src="../img/screens/azure-created-translator.png" alt="" width="700">
+
+    **f.** La risorsa si apre sulla pagina **Overview**. Controlla che **API Kind** dica **TextTranslation** e **Pricing tier** dica **Free**. Poi fai clic su **Click here to manage keys**. (La stessa pagina è sotto **Resource Management > Keys and Endpoint** nell'elenco a sinistra.)
+
+    <img src="../img/screens/azure-get-keys-translator.png" alt="" width="700">
+
+    **g.** In **Keys and Endpoint**, fai clic su **Show Keys**. Usa il pulsante di copia accanto a **KEY 1** (o **KEY 2**; va bene una qualsiasi) per copiare la chiave. Leggi l'area da **Location/Region** nella stessa pagina. Tieni privata la chiave: non pubblicarla e non metterla in un'immagine, e usa **Regenerate Key1** o **Regenerate Key2** se mai viene mostrata.
+
+    <img src="../img/screens/azure-save-keys-translator.png" alt="" width="700">
+
+2. Incolla la sua chiave (Key 1 o Key 2) e la sua area (per esempio australiaeast) nella scheda.
+3. Spunta **Attiva la traduzione**.
+4. Premi **Prova**. Traduce una frase di esempio nella lingua del menu **Lingua** e dice se ha funzionato.
+
+Le impostazioni sono conservate dall'hub (la chiave è cifrata su questo computer) e vanno a ogni regata.

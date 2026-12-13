@@ -18,9 +18,11 @@ permissions:
   pages: write
   id-token: write
 
+# Queue builds, never cancel one that is running: two pushes minutes apart (beta, then production) used to cancel the first build
+# mid-deploy, which failed with "No artifacts named github-pages were found". Every build covers the whole repo, so the last one wins.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:

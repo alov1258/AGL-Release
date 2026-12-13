@@ -1,8 +1,92 @@
 # AGL 25 Note di Rilascio
 
-AGL 25.5.X è un'altra serie di release importante, con molte nuove funzionalità. L'obiettivo è stato spostare i file di waypoint (ora percorsi) e i DC in un database SQLite per conservare i dati storici e permettere di confrontare nella grafica i dati attuali con quelli passati. Le modifiche sono molte, con un numero significativo di icone dei pulsanti cambiate e di pulsanti rimossi. Leggi le note di rilascio per sapere quali sono, e il Manuale Utente per sapere come usarle.
+AGL 25.6.X è un'altra serie di release importante, con molte nuove funzionalità. L'obiettivo è stato migliorare l'usabilità e il controllo rapido di ciò che viene mostrato. Sono stati aggiunti strumenti di analisi come la barra a cursore del grib e la Classifica. Le modifiche sono molte, con un numero significativo di icone dei pulsanti cambiate e di pulsanti rimossi. Leggi le note di rilascio per sapere quali sono, e il Manuale Utente per sapere come usarle.
 
-**Importante**: L'accesso ora è gestito dall'hub. All'aggiornamento devi inserire le tue credenziali nell'hub e convalidarle prima di avviare qualsiasi regata. Vedi [2.3.3.9 L'Accesso SOL](manual/0200-installing-agl.md#2339-laccesso-sol) e [3.1 Accesso e regata](manual/0300-configuration.md#31-accesso-e-regata).
+## Versione 25.6.5
+
+### Miglioramenti
+
+#### La finestra della grafica
+
+1. Una **barra a cursore del grib** sotto la toolbar della grafica mostra il meteo, e una barca su ogni traccia mostrata, all'ora che scegli, con un cursore, riproduzione, passi, un intervallo e un elenco di frame. Vedi [5.3.5 La Barra a Cursore del Grib](manual/0500-using-agl.md#535-la-barra-a-cursore-del-grib).
+
+    a. **Segui la barca** mantiene la barca nello stesso punto dello schermo mentre l'ora si sposta.
+
+    b. **Mostra i valori** scrive la data, TWA, SOG e TWS accanto a ogni barca.
+
+    c. La riproduzione si ferma alla fine dell'ultima traccia, e la barra ricorda le sue impostazioni.
+
+2. I membri vedono i **fronti meteo stimati** (freddi, caldi e stazionari), calcolati dalla temperatura e dal vento NOAA, che si spostano con l'ora del grib. Vedi [5.3.6 Fronti Meteo Stimati](manual/0500-using-agl.md#536-fronti-meteo-stimati). La nuova casella **Fronti meteo** nella scheda Parametri attiva e disattiva il download della temperatura. Vedi [3.9 Meteo (GRIB)](manual/0300-configuration.md#39-meteo-grib).
+
+3. Una casella **Mostra il meteo** in Opzioni di vista, e un pulsante nella toolbar della grafica, disattivano e riattivano insieme tutti gli strati meteo. Vedi [5.3.2.1 Vista](manual/0500-using-agl.md#5321-vista).
+
+4. Un nuovo **modulo AIS** elenca le barche con una casella AIS e un filtro, e contiene le impostazioni Barche AIS, Tracce AIS, Mostra i nomi delle altre barche e Mostra le altre barche, che non sono più in Opzioni di vista. Le barche AIS si possono di nuovo attivare e disattivare dalla toolbar, e un doppio clic centra una barca. Vedi [5.3.4 Il Modulo AIS](manual/0500-using-agl.md#534-il-modulo-ais).
+
+5. Un pulsante nella toolbar della grafica toglie tutte le spunte **Mostra** nel modulo Tracce e le rimette. Vedi [5.4.1 Icone della Toolbar](manual/0500-using-agl.md#541-icone-della-toolbar).
+
+6. La finestra della grafica ricorda le sue dimensioni e la sua posizione, e lo schermo in cui si trovava. Vedi [5.3.1.3 La Finestra della Grafica](manual/0500-using-agl.md#5313-la-finestra-della-grafica).
+
+7. Una nuova scheda **Classifica** elenca ogni barca della regata con la sua bandiera, una casella AIS, i campi della Boat Data Table, un filtro per nome e colonne ordinabili, e un pulsante per la classifica della regata sul sito web di SailOnline. Vedi [5.7 La Scheda Classifica](manual/0500-using-agl.md#57-la-scheda-classifica).
+
+8. Il pulsante con la fotocamera nella scheda Controllo DC ora scrive uno zip con il testo del Feedback e i log, senza chiavi e password. Vedi [5.1.5 Pulsante Snapshot](manual/0500-using-agl.md#515-pulsante-snapshot).
+
+#### Modificare e controllare i DC
+
+1. L'Editor DC ha un pulsante **Filtra** che elimina i DC che un Set non invierebbe (ripetizioni, DC alla stessa ora, DC già passati). Annulla lo annulla. Vedi [6.6.2 La Barra degli Strumenti](manual/0600-dc-data-table.md#662-la-barra-degli-strumenti).
+
+2. Una nuova colonna **PL Method** nell'Editor DC mostra quale metodo ha creato ogni blocco PL e ti permette di sceglierne un altro. Un pulsante **Reimposta PL** riporta ogni blocco su Auto. Vedi [6.6.7 Scegliere il Metodo PL](manual/0600-dc-data-table.md#667-scegliere-il-metodo-pl).
+
+3. Il Tempo di recupero del server nella scheda Parametri non può più essere impostato sotto 10,25 secondi. Vedi [3.6 Prestazioni e tempi](manual/0300-configuration.md#36-prestazioni-e-tempi).
+
+#### Percorsi e waypoint
+
+1. I nomi dei waypoint non devono più essere diversi tra loro. Un waypoint è identificato dal suo **ID**, mostrato in una nuova colonna. Copia percorso non richiede prefisso o suffisso, e l'importazione di un percorso non chiede più dei nomi in conflitto. Vedi [5.5.1 Il Modulo Percorsi e Waypoint](manual/0500-using-agl.md#551-il-modulo-percorsi-e-waypoint). Al primo avvio il nuovo hub copia il database e lo modifica, quindi un hub più vecchio non può più aprirlo.
+
+2. Elimina waypoint elimina tutti i waypoint selezionati, e l'eliminazione definitiva dei percorsi avvisa dei waypoint rimasti senza un percorso. Vedi [5.5.1.1 La Scheda Eliminati](manual/0500-using-agl.md#5511-la-scheda-eliminati).
+
+3. Il modulo Percorsi e waypoint ricorda il divisore tra le sue due parti. Vedi [5.5.1 Il Modulo Percorsi e Waypoint](manual/0500-using-agl.md#551-il-modulo-percorsi-e-waypoint).
+
+4. AGL crea un percorso, Course_&lt;id regata&gt;, dalle boe del tracciato, e segna le boe che hai passato. Vedi [5.5.1.3 Il Percorso del Tracciato](manual/0500-using-agl.md#5513-il-percorso-del-tracciato).
+
+5. Ogni selettore di file ricorda le dimensioni che gli hai dato. Vedi [5.5.1 Il Modulo Percorsi e Waypoint](manual/0500-using-agl.md#551-il-modulo-percorsi-e-waypoint).
+
+#### Messaggi e Chat
+
+1. I membri possono far tradurre le stanze di chat: ciò che scrivi viene tradotto nella lingua della stanza, e ciò che scrivono gli altri viene tradotto sotto il loro messaggio. Usa una risorsa gratuita Microsoft Azure Translator, impostata nella finestra Messaggi dell'hub. Vedi [8.1.7 Traduzione dei Messaggi di Chat](manual/0800-chats.md#817-traduzione-dei-messaggi-di-chat).
+
+#### Il grib NOAA
+
+1. La previsione CFS oltre i 16 giorni è ora disponibile per i membri. Vedi [7.1.1 CFS: Oltre i 16 Giorni (Solo per i Membri)](manual/0700-noaa-server.md#711-cfs-oltre-i-16-giorni-solo-per-i-membri).
+
+#### L'hub
+
+1. La scheda Regate non ha più il pulsante Apply: **Iscrivere?** e **Ignorare?** agiscono subito, e **Avvia** e **Lancia** del selettore della cartella della regata avviano la regata. Una regata si può consultare con **Info...**, che mostra la sua pagina dal sito web di SailOnline. Vedi [2.3.3.10 La Scheda Regate](manual/0200-installing-agl.md#23310-la-scheda-regate).
+
+2. **Mostra** (Pop) ripristina tutte le finestre che erano aperte quando la regata è stata riposta, non solo la finestra di AGL. Vedi [2.3.3.4 Le Schede delle Regate](manual/0200-installing-agl.md#2334-le-schede-delle-regate).
+
+3. **Install as Test** non viene più offerto quando è disponibile un aggiornamento. Una copia di test accanto a quella di produzione causava problemi di versione del database. Usa il canale beta per provare una nuova versione. Vedi [2.4 Aggiornamento di AGL](manual/0200-installing-agl.md#24-aggiornamento-di-agl).
+
+### Correzioni – 25.6.5
+
+1. I pulsanti che richiedono il meteo o la barca non funzionano più prima che siano caricati, e il pulsante Apri la DC table attende il meteo. Vedi [5.1 Scheda Controllo DC](manual/0500-using-agl.md#51-scheda-controllo-dc).
+2. Esporta GPX nel modulo Tracce funziona per ogni traccia, non solo per i controlli DC e i Set. Vedi [5.3.3.1 Il Modulo Tracce](manual/0500-using-agl.md#5331-il-modulo-tracce).
+3. La DC Data Table non si apre più compressa sugli schermi ad alta risoluzione con un carattere grande. Usa la dimensione del carattere scelta e scorre lateralmente quando non ci sta. Vedi [6.2.1 Il Pannello di Controllo](manual/0600-dc-data-table.md#621-il-pannello-di-controllo).
+4. Togliere la spunta a Usa SOL in una regata in corso ora passa al login dell'hub, e Usa SOL resta senza spunta dopo che l'hub ti ha iscritto. L'iscrizione dalla scheda Regate attende più a lungo il token. Vedi [2.3.3.9 L'Accesso SOL](manual/0200-installing-agl.md#2339-laccesso-sol).
+5. Il modulo Percorsi e waypoint non si apre più con i percorsi compressi in una sola riga.
+6. I numeri delle isobare e i segni H e L vengono di nuovo mostrati.
+7. current_grib.grb non ha più singoli punti occasionali con vento molto sbagliato nella parte successiva (a 1 grado) della previsione.
+8. Il meteo NOAA oltre circa 25 giorni (CFS) ora ha la data corretta. Prima il grib sembrava fermarsi a circa 25 giorni.
+9. Su una carta molto rimpicciolita il meteo ora è disegnato su tutta la sua area, non solo su una parte.
+10. Le tracce delle barche, compresa la nostra, non mantengono più il movimento precedente alla partenza della regata. Vengono cancellate al haulback e partono dalla linea di partenza. Vedi [5.3.3.4 Tracce delle Barche](manual/0500-using-agl.md#5334-tracce-delle-barche).
+11. Nascondere la traccia corrente ora nasconde anche i suoi punti e le sue etichette. Vedi [5.3.3.1 Il Modulo Tracce](manual/0500-using-agl.md#5331-il-modulo-tracce).
+12. WP On/Off è tornato nel menu del tasto destro della grafica (mancava nella 25.5.1). Vedi [5.4.2 Il Menu del Tasto Destro](manual/0500-using-agl.md#542-il-menu-del-tasto-destro).
+13. Risolto un blocco nella scelta tra waypoint nello stesso punto (Modifica, Aggiungi, Rimuovi, Elimina).
+14. Quando SailOnline non risponde, AGL mostra una sola riga con il conteggio invece di un errore per ogni tentativo. Un DC la cui eliminazione è fallita viene confrontato con l'elenco del server e rieliminato se è ancora presente. Vedi [5.1.11 Quando SailOnline Non Risponde](manual/0500-using-agl.md#5111-quando-sailonline-non-risponde).
+15. I percorsi e gli orari di arrivo ora sono calcolati dall'ora del server della barca (dove la barca si trovava davvero, al millisecondo), non dall'orologio del computer, quindi non partono più qualche secondo prima della barca.
+16. Aiuto apre il manuale e le note di rilascio sui PC Windows in cui l'impostazione del browser predefinito è danneggiata. Vedi [2.3.4.3 Il Menu Aiuto](manual/0200-installing-agl.md#2343-il-menu-aiuto).
+17. Una regata terminata, o andata in crash, ma ancora mostrata come in corso non blocca più la sua cartella. L'hub se ne accorge e la regata può essere riavviata.
+18. AGL non riduce più il testo a una dimensione illeggibile sugli schermi bassi. Con più schermi si adatta allo schermo su cui si apre la finestra, e una dimensione ridotta non viene più salvata. Una finestra di regata non impiega più due minuti ad apparire quando viene avviata dall'hub.
+19. Una regata che l'hub iscrive di nuovo dopo l'arrivo della tua barca ora prende subito la nuova iscrizione e prosegue senza riavviare AGL. Prima continuava a leggere la barca arrivata mentre l'hub la iscriveva di nuovo ogni 30 secondi.
 
 ## Versione 25.5.1
 

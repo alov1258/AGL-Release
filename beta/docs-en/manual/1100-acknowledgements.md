@@ -17,3 +17,5 @@ Sorin Postelnicu for the graphics library.
 Stack Overflow and all its supporters for the endless tips and tools in Java.
 
 Glimpse: Provider of OpenGL libraries. Glimpse is licensed under the [BSD 3-Clause License](https://github.com/metsci/glimpse/blob/master/LICENSE). Built by [Metron, Inc.](http://www.metsci.com)
+
+ [Meltemus](https://www.meltemus.com/index.php/en/) for their qtVlm routing package. Donations and downloads can be found here: [Downloads](https://www.meltemus.com/index.php/en/applications)

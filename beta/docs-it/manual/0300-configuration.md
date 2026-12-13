@@ -92,7 +92,7 @@ La DC Data Table è spiegata nella sezione [6 DC Data Table](0600-dc-data-table.
 
 **Soglia PL (%):** La minimizzazione della Performance Loss (PL) cercherà di raggiungere questo valore prima di eseguire la manovra che causa la perdita maggiore. 92,5% è un buon valore, in modo che il recupero non superi la soglia del 93%.
 
-**Tempo di recupero del server (s):** Questo valore è utilizzato dai calcoli di PL per determinare quanto recupero avverrà tra un DC e l'altro. 11 secondi è un buon valore e non dovrebbe essere inferiore al jump del server SOL di 10,25 sec.
+**Tempo di recupero del server (s):** Questo valore è utilizzato dai calcoli di PL per determinare quanto recupero avverrà tra un DC e l'altro. 11 secondi è un buon valore. Non può essere inferiore al jump del server SOL di 10,25 sec: un valore più piccolo viene rifiutato e torna al precedente, e un valore più piccolo nel file ini viene portato a 10,25.
 
 **Frequenza di controllo DC (s):** Verrà creato un punto a questa frequenza quando si procede da un DC al successivo.
 
@@ -278,16 +278,6 @@ Se fai clic su **Annulla**, AGL mantiene la porta originale e attende che si lib
 
 **Controlla i messaggi di regata:** Questo monitorerà il feed dei messaggi della regata e, se arriva un nuovo messaggio, le informazioni sulla regata verranno aggiornate
 
-**Elenco barche AIS:** L'elenco delle barche le cui informazioni AIS verranno inviate nel feed NMEA. Se vuoto, vengono inviate tutte le barche. Selezionando l'<img src="../img/icons/ais16.png" alt="" class="inline-icon" height="18">icona si apre l'AIS Boat Chooser. Seleziona le barche desiderate e fai clic su Add. Quindi fai clic su Apply per aggiornare l'elenco delle barche AIS. L'icona si trova sia nella scheda Parametri che nella scheda Controllo DC.
-
-***Nota:***
-
-1.  Lo stesso elenco viene utilizzato per popolare la Boat Data Table. Dovresti aggiungere la tua barca all'elenco.
-
-2.  Il selettore delle barche non sarà attivo finché l'inizializzazione non sarà completa, poiché è necessario un login valido al server per recuperare le barche attive.
-
-<img src="../img/manual/image84.png" alt="" width="411">
-
 ## 3.9 Meteo (GRIB)
 
 **Download grib NOAA:** Se selezionato, scarica i file meteo direttamente da NOAA non appena disponibili.
@@ -295,6 +285,8 @@ Se fai clic su **Annulla**, AGL mantiene la porta originale e attende che si lib
 **Giorni di meteo:** Il numero di giorni di dati NOAA da scaricare.
 
 **Includi la pressione (PRMSL):** Scarica anche la pressione al livello medio del mare oltre ai dati del vento?
+
+**Fronti meteo:** (Solo per i membri; spuntata all'inizio.) Stima i fronti meteo dalla temperatura a 850 hPa e dal vento NOAA e li disegna nella grafica (vedi [5.3.6 Fronti Meteo Stimati](0500-using-agl.md#536-fronti-meteo-stimati)). Richiede **Includi la pressione (PRMSL)** spuntata. Senza spunta, AGL non scarica la temperatura e non disegna fronti, e anche la casella **Fronti meteo** in Opzioni di vista è grigia. Spuntarla scarica la temperatura al download NOAA successivo, come fa **Includi la pressione**, e toglierla cancella subito i fronti. È grigia per una barca che non è di un membro.
 
 **Nota:** Il comportamento del server NOAA è spiegato in [7 Server NOAA](0700-noaa-server.md#7-server-noaa).
 

@@ -405,6 +405,8 @@ L'hub si apre in alto a sinistra dello schermo principale la prima volta che lo 
 
 - Seleziona **Sempre in primo piano** (in alto a destra) per tenere l'hub sopra le altre finestre. AGL lo ricorda.
 
+- Fai clic con il tasto destro in una console dell'hub, o in una casella di testo delle finestre di configurazione di Telegram e Pushover, per **Copia** e **Seleziona tutto**.
+
 - L'icona dell'hub <img src="../img/icons/agl_hub_48_48.png" alt="" class="inline-icon" height="18"> accanto all'icona In Control <img src="../img/icons/control_panel_monitor_48x48.png" alt="" class="inline-icon" height="18"> nella scheda Controllo DC porta l'hub in primo piano.
 
 L'hub non si chiude mai da solo. Resta aperto finché non lo chiudi tu (vedi [2.3.3.8 Chiusura dell'Hub](0200-installing-agl.md#2338-chiusura-dellhub)).
@@ -469,13 +471,15 @@ Il pallino sulla scheda di una regata ne mostra lo stato: **verde** se è in ese
 
 I pulsanti nella scheda di una regata sono:
 
-- **Mostra** mostra la finestra AGL di questa regata. È grigio mentre la finestra è visibile, ma funziona comunque, perché la finestra potrebbe essere dietro altre. Anche un doppio clic sulla scheda della regata fa lo stesso.
+- **Mostra** <img src="../img/icons/aglShow.png" alt="" class="inline-icon" height="18"> mostra la finestra AGL di questa regata. È grigio mentre la finestra è visibile, ma funziona comunque, perché la finestra potrebbe essere dietro altre. Anche un doppio clic sulla scheda della regata fa lo stesso. Quando la regata era stata riposta, Mostra rimette in vista anche le altre finestre che erano aperte in quel momento (la grafica, una finestra Chat staccata, i moduli), dove e come erano, impilate dal fondo al primo piano come prima. Le finestre chiuse prima di riporre restano chiuse. Questo vale finché la regata è in esecuzione: dopo il riavvio della regata compare solo la finestra principale.
 
-- **Riponi** mette via tutte le finestre di questa regata. È grigio quando sono già state messe via. Il pulsante **Riponi tutto** dell'hub lo fa per ogni regata.
+- **Riponi** <img src="../img/icons/aglHide.png" alt="" class="inline-icon" height="18"> mette via tutte le finestre di questa regata. È grigio quando sono già state messe via. Il pulsante **Riponi tutto** dell'hub lo fa per ogni regata.
 
-- **qtVlm** avvia qtVlm per questa regata. Compare quando la regata ha qtVlm configurato.
+- **Riponi tutto** <img src="../img/icons/stowAll.png" alt="" class="inline-icon" height="18"> mette via le finestre AGL di questa regata e riduce a icona il suo qtVlm, come fa per ogni regata il pulsante **Riponi tutto** dell'hub.
 
-- **qtVlm Mostra** porta in primo piano il qtVlm di questa regata, ripristinandolo prima se è ridotto a icona. **qtVlm Riponi** lo riduce a icona. Funzionano una volta che la regata ha comunicato all'hub quale qtVlm è il suo, e seguono lo stato reale della finestra se la sposti tu. Non sono mostrati su macOS.
+- **qtVlm** <img src="../img/icons/qtVlm.png" alt="" class="inline-icon" height="18"> avvia qtVlm per questa regata. Compare quando la regata ha qtVlm configurato.
+
+- **qtVlm Mostra** <img src="../img/icons/qtVlmShow.png" alt="" class="inline-icon" height="18"> porta in primo piano il qtVlm di questa regata, ripristinandolo prima se è ridotto a icona. **qtVlm Riponi** <img src="../img/icons/qtVlmHide.png" alt="" class="inline-icon" height="18"> lo riduce a icona. Funzionano una volta che la regata ha comunicato all'hub quale qtVlm è il suo, e seguono lo stato reale della finestra se la sposti tu. Non sono mostrati su macOS.
 
 - **Ferma** chiude la regata come fa il suo Quit, e salva prima. Se non si è chiusa dopo 10 secondi, lo stato dice "Non si ferma - usa Termina", e alla regata viene chiesto un dump dei thread.
 
@@ -505,7 +509,7 @@ Fai clic su **Aggiungi regata** (o **File &gt; Aggiungi regata...**) e si apre i
 
 - Seleziona una o più cartelle di regata (tieni premuto Ctrl o Maiusc per selezionarne più di una). Per creare una nuova cartella di regata, digita il suo nome nella casella **Nome della nuova cartella** e fai clic su **Crea cartella**.
 
-- Una cartella in cui è già in esecuzione un AGL è in grigio. Non puoi avviare un secondo AGL al suo interno: se la scegli, AGL te lo dice e devi scegliere di nuovo. Se ne scegli diverse e alcune sono già in esecuzione, queste vengono escluse e AGL ti dice quali.
+- Una cartella in cui è già in esecuzione un AGL è in grigio. Non puoi avviare un secondo AGL al suo interno: se la scegli, AGL te lo dice e devi scegliere di nuovo. Se ne scegli diverse e alcune sono già in esecuzione, queste vengono escluse e AGL ti dice quali. Se l'hub crede che una regata sia in esecuzione quando è terminata o è andata in crash, ogni 10 secondi l'hub controlla che ogni regata che ritiene in esecuzione abbia ancora il suo processo, e la toglie dalle regate in esecuzione se il processo non c'è più (o non è AGL). La cartella è allora di nuovo libera entro circa 10 secondi, senza che tu debba fare nulla. Una riga va nel registro dell'hub.
 
 <img src="../img/screens/launcher.launcher-agl-is-already-running-in-this-folder.png" alt="" width="534"> <img src="../img/manual/image49.png" alt="" width="257">
 
@@ -613,7 +617,7 @@ Se non è stato impostato alcun accesso quando una regata ne ha bisogno, l'hub l
 
 **Cambiare utente senza chiudere la regata.** Seleziona o deseleziona **Usa l'accesso dell'hub** in una regata in esecuzione e questa ottiene un nuovo token per l'utente ora scelto, così non devi chiudere la regata. I DC vengono caricati di nuovo (se hai modificato i DC, AGL fa prima la solita domanda di aggiornamento), e la finestra grafica e la tabella DC mostrano la nuova barca nei loro titoli. Se SailOnline non dà un token, la casella torna com'era e un messaggio lo dice. Quando un token non viene dato, il Riscontro e il registro dell'hub ne spiegano il motivo.
 
-**Usa SOL in una regata in esecuzione.** Seleziona o deseleziona **Usa SOL** in una regata in esecuzione e l'accesso cambia subito, come con **Usa l'accesso dell'hub**: la regata ottiene un token per l'utente ora scelto (SOL, o la tua barca). Se non viene dato alcun token, la casella torna com'era.
+**Usa SOL in una regata in esecuzione.** Seleziona o deseleziona **Usa SOL** in una regata in esecuzione e l'accesso cambia subito, come con **Usa l'accesso dell'hub**: la regata ottiene un token per l'utente ora scelto (SOL, o la tua barca). Deselezionare **Usa SOL** sposta la regata sull'accesso dell'hub. Se non viene dato alcun token, la casella torna com'era. Quando l'hub ti iscrive a una regata e la regata passa dall'accesso SOL alla tua barca, **Usa SOL** resta deselezionato, così il prossimo avvio accede come te.
 
 **AGL funziona solo dall'hub.** Se AGL viene avviato in un altro modo, dice "AGL must be started from the AGL hub" e termina.
 
@@ -630,24 +634,32 @@ Ogni riga è una regata:
 - **Partenza UTC** e **Partenza locale** sono l'ora di partenza in UTC e nell'ora del tuo computer. **Tempo alla partenza** fa il conto alla rovescia.
 - **Iscritto** dice se l'utente dell'hub è iscritto alla regata.
 - **Cartella regata** è il nome della cartella in cui si trova la regata, per esempio Race_1.
-- **Iscrivere?** e **Ignorare?** sono le caselle che spunti, poi fai clic su **Applica**.
+- **Iscrivere?** e **Ignorare?** sono le caselle che spunti. Agiscono subito: non c'è nessun pulsante Applica.
 
 Una riga è verde chiaro quando l'iscrizione è aperta, viola chiaro quando non è ancora aperta e rosso chiaro quando è chiusa. Una regata chiusa a cui sei iscritto e in cui AGL è in esecuzione è verde chiaro, anche quando gira sotto un altro hub.
 
-**Iscriversi.** Spunta **Iscrivere?**. Si apre subito il selettore della cartella della regata. Una cartella già usata da un'altra regata è in grigio, perché una cartella può servire una sola regata. Poi fai clic su **Applica**.
+**Iscriversi.** Spunta **Iscrivere?**. Si apre subito il selettore della cartella della regata. Una cartella già usata da un'altra regata è in grigio, perché una cartella può servire una sola regata. **Avvia** e **Apri** del selettore avviano AGL nella cartella che scegli, come fa **Aggiungi regata**, e applicano l'iscrizione a quella cartella nello stesso momento: viene impostato l'id della regata e, se la regata è aperta, sei iscritto subito, altrimenti la regata viene messa in coda e sei iscritto quando si apre. **Avvia** preme anche **Applica** nella scheda Parametri della regata quando è pronta. **Apri** no, quindi **Applica** lo premi tu.
 
 - Se l'iscrizione è aperta, sei iscritto subito, la cartella riceve l'id della regata e la regata parte. Se la regata ha più di una barca, scegli la barca.
-- Se l'iscrizione non è ancora aperta, la regata viene messa in coda. La cartella riceve la regata, con **Usa SOL** selezionato, così puoi guardare la regata. Quando l'iscrizione si apre l'hub ti iscrive, e la regata deseleziona Usa SOL e accede come te. Deseleziona **Iscrivere?** e fai clic su **Applica** per annullare una regata in coda.
-- Una regata a tempo parte quando ti iscrivi, quindi l'hub ti iscrive quando la regata parte. Quando la tua barca arriva, l'hub iscrive di nuovo la regata così puoi regatare ancora.
+- Se l'iscrizione non è ancora aperta, la regata viene messa in coda. La cartella riceve la regata, con **Usa SOL** selezionato, così puoi guardare la regata. Quando l'iscrizione si apre l'hub ti iscrive, e la regata deseleziona Usa SOL e accede come te. Deseleziona **Iscrivere?** per annullare una regata in coda: esce subito dalla coda.
+- Una regata che parte quando ti iscrivi viene iscritta dall'hub quando la regata parte. Quando la tua barca arriva, l'hub iscrive di nuovo la regata così puoi regatare ancora.
 - **Iscrivere?** non è disponibile per una regata a cui sei già iscritto, né per una regata chiusa.
 
-**Ignorare.** Spunta **Ignorare?** e fai clic su **Applica** per mettere da parte una regata. Una regata a cui sei iscritto viene ritirata e la sua cartella è di nuovo libera. Deseleziona Ignorare e fai clic su Applica perché l'hub ritrovi l'iscrizione.
+**Ignorare.** Spunta **Ignorare?** per mettere da parte una regata. Una regata a cui sei iscritto viene ritirata e la sua cartella è di nuovo libera. Deseleziona **Ignorare?** perché l'hub ritrovi l'iscrizione.
 
 Una regata a cui sei iscritto mostra sempre **Iscritto** come Sì. L'hub lo scopre dalle cartelle delle regate (una cartella configurata per la regata con **Usa SOL** deselezionato) e, per una regata aperta, dalla pagina di iscrizione di SailOnline, e lo ricorda. Questo include una regata a cui ti sei iscritto tu stesso sul sito di SailOnline. Una regata che parte in una cartella configurata per essa (per esempio da **Aggiungi regata**, con **Usa SOL** deselezionato) viene mostrata come iscritta, con quella cartella, appena arriva il suo primo download del meteo. Una cartella serve una sola regata: quando una cartella fa girare un'altra regata, viene tolta dalla regata per cui era iscritta. Una regata che hai ritirato con **Ignorare** e poi fai girare di nuovo viene iscritta di nuovo. Una cartella è di nuovo libera dopo che la sua regata è sparita dall'elenco e l'hub è stato riavviato.
 
-Una regata che parte con **Usa SOL** selezionato mentre la sua iscrizione è aperta viene spuntata come **Iscrivere?** per quella cartella. Fai clic su **Applica** per iscriverti.
+Una regata che parte con **Usa SOL** selezionato mentre la sua iscrizione è aperta viene mostrata con **Iscrivere?** spuntato per quella cartella.
 
 Il titolo della scheda ha un punto arancione finché una regata non è iscritta, in coda o ignorata. Iscrivi o ignora ogni regata e il punto sparisce.
+
+Dopo un'iscrizione l'hub attende fino a circa 70 secondi che SailOnline dia il token, perché il sito può essere lento ad accettare un'iscrizione. L'hub non si iscrive da solo quando a una regata viene rifiutato un token: iscrive solo la spunta **Iscrivere?**.
+
+**Dettagli della regata.** Fai clic su una regata per selezionare la sua riga: l'intera riga è disegnata più scura del colore del suo stato e resta così finché non fai clic su un'altra riga, anche quando l'elenco viene riletto. Fai doppio clic su una regata (non sulle caselle **Iscrivere?** e **Ignorare?**, che un doppio clic si limita a spuntare), oppure fai clic con il tasto destro e scegli **Info...**, per aprire la finestra Info. Non ti impedisce di usare l'hub. Mostra la pagina della regata dal sito di SailOnline: il nome della regata, il logo o l'immagine, la descrizione, il numero della regata, i link INFO e PARTICULARS (un clic apre la pagina o il PDF nel browser, e l'indirizzo compare come suggerimento sopra un link), la barca, gli orari degli aggiornamenti meteo e la riga della classifica. Sotto, la finestra dice quando parte la regata (in UTC e nell'ora del computer) e se l'iscrizione è aperta, non ancora aperta o chiusa. Si apre in corrispondenza del mouse e ha un pulsante **Chiudi**. Il testo si può selezionare e copiare con il menu del tasto destro. Mentre la pagina viene recuperata dice "Caricamento dei dettagli della regata...".
+
+<img src="../img/screens/hub.race-info.png" alt="" width="630">
+
+<img src="../img/screens/hub.race-info2.png" alt="" width="630">
 
 Per le nuove regate non compare nessuna finestra di dialogo. I problemi (nessun accesso SOL, iscrizione fallita, l'hub ha rinunciato dopo 3 tentativi) compaiono nella riga sotto la tabella e nel registro dell'hub. L'iscrizione usa sempre l'accesso dell'hub: se fai regatare una barca per conto di qualcun altro, quella persona si iscrive sul proprio computer. Le regate la cui iscrizione si è chiusa dopo la partenza non vengono mai proposte.
 
@@ -711,6 +723,8 @@ L'hub e ogni finestra di regata hanno un menu **Aiuto**.
 
 Le pagine si aprono nel tuo browser web. Sono installate con AGL, nella cartella **docs** della cartella Java25, e vengono mostrate dal tuo computer, quindi funzionano senza internet e corrispondono sempre alla versione di AGL che stai usando. Se quella cartella non c'è, AGL apre invece le stesse pagine sul web. Le pagine sono nella lingua della finestra, se esiste una traduzione, e in inglese se non esiste.
 
+Se Windows non ha un browser predefinito funzionante (l'impostazione del browser predefinito manca, o punta a un browser che è stato rimosso), AGL cerca Firefox, poi Chrome e poi Edge nelle loro cartelle di installazione normali e apre la pagina nel primo che trova. Solo se non ne trova nessuno dice che non è stato trovato alcun browser.
+
 Una finestra di regata chiede all'hub di aprire la pagina, quindi ce n'è sempre una sola per tipo. Se la pagina è già aperta nel browser, AGL te lo dice invece di aprirla di nuovo, e la trovi tra le schede del browser. Qualsiasi pagina del manuale vale come Manuale: se hai proseguito su un altro capitolo, **Manuale** non lo apre di nuovo.
 
 ##### Invio dei Log per Email
@@ -743,17 +757,15 @@ A ogni avvio, AGL controlla se è stata rilasciata una versione più recente. Se
 
 1.  Se è disponibile una versione più recente, AGL mostra questa finestra di dialogo prima di fare qualsiasi altra cosa.
 
-<img src="../img/screens/launcher.launcher-an-update-is-available.png" alt="" width="902">
+<img src="../img/screens/launcher.launcher-an-update-is-available.png" alt="" width="500">
 
-- **Aggiorna ora** avvia l'aggiornamento. Rimuoverà anche eventuali installazioni Test presenti contemporaneamente.
-
-- **Installa come prova** installerà AGL come una nuova installazione in una cartella chiamata Java25Test, e creerà una serie di icone AGL25Test.
+- **Aggiorna ora** avvia l'aggiornamento.
 
 - **Ricordamelo tra una settimana** chiude la finestra di dialogo e non lo richiede più per sette giorni.
 
 - **Non ora** chiude la finestra di dialogo e la ripropone al successivo avvio di AGL.
 
-***Nota:*** Se stai usando una Beta, compare la stessa finestra di aggiornamento. **Aggiorna ora** aggiorna quindi solo la Beta e non tocca alcuna installazione Production o Test. Allo stesso modo, l'aggiornamento di Production non tocca un'installazione Beta.
+***Nota:*** Se stai usando una Beta, compare la stessa finestra di aggiornamento. **Aggiorna ora** aggiorna quindi solo la Beta e non tocca alcuna installazione Production. Allo stesso modo, l'aggiornamento di Production non tocca un'installazione Beta.
 
 A **patch** è una versione modificata della release che stai già usando. La finestra di dialogo si intitola allora **Patch di AGL disponibile** e dice che non è una nuova versione. Mostra la build che stai usando e la build rilasciata, ad esempio *Build: 120 -> 123* (un ? dove una build non è nota), e chiede *Applicare la patch ora?* Il numero di build viene scritto anche nella console del Launcher all'avvio di AGL.
 
@@ -774,3 +786,5 @@ Occasionalmente una release richiede che AGL venga riportato a uno stato pulito 
 L'installer scarica i file che sono cambiati, compresi il Manuale Utente e le Note di Rilascio che si aprono dal menu Help. Termina con *Update complete.* Premi **Enter** per chiudere la finestra, quindi avvia AGL dalla sua icona sul desktop.
 
 ***Nota*:** Non avviare AGL mentre la finestra di aggiornamento è aperta. In caso contrario, AGL ti avvisa che è in corso un aggiornamento e ti chiede di attendere. Su Linux e macOS la finestra di aggiornamento è una finestra di terminale e funziona allo stesso modo.
+
+***Nota*:** su Linux, se la finestra di aggiornamento non si apre, vedi *Potenziale Problema* in 2.1.3.1.

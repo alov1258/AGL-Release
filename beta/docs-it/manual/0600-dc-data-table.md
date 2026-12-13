@@ -65,6 +65,8 @@ Nella parte alta della DC Data Table c'è il pannello di controllo.
 
 La barra del titolo della finestra dice **Tabella DC | <barca> | aggiornata <ora>**. Dopo il caricamento di una rotta GPX può finire anche con **| Il filtro ha rimosso N punti** e **| N punti sospetti esclusi**.
 
+La tabella è disegnata con la dimensione del carattere che hai scelto e le sue colonne mantengono la loro larghezza. Se le colonne sono più larghe della finestra o dello schermo compare una barra di scorrimento orizzontale. La finestra si può ridimensionare e non è mai più grande dello schermo. La riga di controllo riempie la finestra.
+
 ### 6.2.2 Filtro della Rotta
 
 Una rotta GPX di qtVlm può contenere punti che non aggiungono nulla, come un punto pochi secondi dopo quello precedente. Se lasciati, diventano DC quasi duplicati o falsi blocchi di perdita di prestazioni. Quando viene caricata una rotta GPX, AGL toglie:
@@ -216,9 +218,11 @@ L'Editor DC si apre quando usi **Invia**, **Invia fino a**, **Invia ore** o **Ag
 
 ### 6.6.2 La Barra degli Strumenti
 
-Da sinistra, i pulsanti fanno ciò che fanno gli stessi pulsanti nella barra degli strumenti della Gui:
+Da sinistra, i pulsanti fanno ciò che fanno gli stessi pulsanti nella barra degli strumenti della Gui, tranne il primo:
 
+- <img src="../img/icons/filter.png" alt="" class="inline-icon" height="18"> **Filtra** toglie dall'area DC i DC che un Set non invierebbe: un DC con lo stesso comando e valore del DC precedente (una ripetizione esattamente un tempo di risveglio dopo viene mantenuta, come la mantiene un Set), un DC alla stessa ora di un altro, e i DC già passati (non hanno effetto). Non vengono aggiunti DC di risveglio. La tabella mostra ciò che resta e, con **Controllo automatico** attivo, il controllo viene eseguito di nuovo così la traccia segue. **Annulla** annulla il filtro in un solo passo, e **Ripeti** lo rimette. Il Feedback dice "Il filtro ha rimosso N DC", oppure "Filtro: nessun DC duplicato o passato". Non tocca il server: il pulsante Set è disponibile dopo, come dopo ogni modifica.
 - <img src="../img/icons/emblem-important-3.png" alt="" class="inline-icon" height="18"> **Check** controlla i DC. Con **Usa la perdita di prestazione** spuntato compare anche <img src="../img/icons/checkDCPLUpdate16.png" alt="" class="inline-icon" height="18"> **Check PL**, che li controlla con la perdita di prestazioni (vedi [5.1.10 Pulsante Check DCs](0500-using-agl.md#5110-pulsante-check-dcs)).
+- **Reimposta PL** (dopo il pulsante **Check PL**) riporta ogni blocco PL su **Auto** e controlla di nuovo i DC (vedi [6.6.7 Scegliere il Metodo PL](0600-dc-data-table.md#667-scegliere-il-metodo-pl)).
 - <img src="../img/icons/shipwreck_48X48.png" alt="" class="inline-icon" height="18"> il BBQ Checker (<img src="../img/icons/shipwreck_pl.png" alt="" class="inline-icon" height="18"> con la perdita di prestazioni), vedi [5.2.2 Il BBQ Checker](0500-using-agl.md#522-il-bbq-checker).
 - <img src="../img/icons/go-next.png" alt="" class="inline-icon" height="18"> applica i DC al server. È in grigio se non è cambiato nulla.
 - <img src="../img/icons/arrow-refresh.png" alt="" class="inline-icon" height="18"> ricarica i DC dal server. Se hai cambiato i DC, AGL chiede prima.
@@ -247,6 +251,7 @@ Le due caselle sono **Sempre in primo piano**, che tiene la finestra sopra le al
 | TWD, TWS, SOG | Direzione del vento, velocità del vento e velocità della barca. |
 | LAT, LON | La posizione, in gradi e minuti. |
 | PL | La perdita di prestazioni al DC in percentuale. 100% significa nessuna perdita. Un valore sotto il 93% è mostrato in arancione grassetto. |
+| PL Method | Per un blocco PL, sulla sua prima riga, quale metodo ha creato il blocco, per esempio "Auto: Wiggle V2". Fai clic per scegliere un altro metodo (vedi [6.6.7 Scegliere il Metodo PL](0600-dc-data-table.md#667-scegliere-il-metodo-pl)). Mostrata solo nell'Editor DC. |
 
 I valori vengono dall'ultimo controllo. Il pulsante **Colonne** mostra o nasconde tutte tranne DC, Date, CMD e Value, e la scelta viene conservata per la regata.
 
@@ -271,3 +276,16 @@ Per spostare il blocco, cambia la **Date** del DC di entrata. Tutto il blocco si
 **Elimina** <img src="../img/icons/dialog-cancel-3.png" alt="" class="inline-icon" height="18"> toglie i DC selezionati dall'area DC. Il server non viene toccato finché non imposti i DC. Se non è selezionato nulla, AGL chiede se eliminarli tutti.
 
 <img src="../img/screens/dlg.dc-editor-delete-all-the-dcs.png" alt="" width="400">
+
+### 6.6.7 Scegliere il Metodo PL
+
+La colonna PL Method mostra, sulla prima riga di ogni blocco PL, quale metodo ha creato il blocco, per esempio **Auto: Wiggle V2**. **Auto** significa il metodo più veloce trovato dall'ultimo controllo. Fai clic sulla cella per un menu a tendina: prima **Auto**, poi ogni metodo offerto dall'ultimo controllo per quel blocco, ciascuno con la PL con cui finisce, il numero di DC e i secondi persi rispetto al più veloce, per esempio *Wiggle V2 | 94.1% | 4 DCs | +12 s*. Un pivot mostra il suo angolo (*Pivot to 52*). I metodi sono Do Nothing, Head to Wind, Downwind turn, Windward turn, Granny Gybe/Tack, Pivot to, Tack turn, Gybe turn, Gybe 179.99, Wiggle V1 e Wiggle V2.
+
+<img src="../img/screens/gui.dc-editor-plmethod.png" alt="" width="900">
+
+- Scegliere un metodo crea quel blocco con il metodo scelto invece che con il più veloce, e controlla di nuovo i DC, come un'unica modifica. Ogni riga di quel blocco diventa di un verde più intenso. Scegliere **Auto** riporta il blocco al più veloce. Un blocco in cui **Auto** ha scelto Do Nothing non ha il menu a tendina; se Do Nothing viene imposto a un blocco, il blocco sparisce e il DC semplice mantiene un menu a tendina così si può scegliere di nuovo **Auto**.
+- La scelta appartiene solo a quel blocco. Sposta o cambia il DC (la sua ora, il comando o il valore) e il blocco torna su **Auto**.
+- Se un metodo scelto non viene offerto dopo un controllo, viene usato **Auto**, le righe diventano ambra e il Logger lo dice. La scelta viene conservata nel caso il metodo ritorni.
+- Se il metodo scelto è abbastanza lento da superare i DC successivi, l'ultimo DC che ha superato diventa la fine del blocco e i DC in mezzo vengono rimossi (il blocco viene ricalcolato per quella fine).
+- **Reimposta PL** riporta ogni blocco su **Auto** e controlla di nuovo i DC.
+- Le scelte restano nell'editor finché non fai Set. Un Set conserva le scelte per i blocchi che sono nel Set (nel database della regata), e scarta le altre.

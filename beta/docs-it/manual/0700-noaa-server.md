@@ -8,10 +8,12 @@ Oltre alle 180 ore che usa SOL, si possono scaricare altri grib fino a 384 ore d
 
 Per risparmiare memoria e ridurre la dimensione dei file, i dati GFS vengono scaricati in due parti:
 
-- Dati a **0,25 gradi** per le prime 192 ore (8 giorni). Vengono fusi sulla griglia SOL, quindi si uniscono al grib SOL senza discontinuità.
-- Dati a **1 grado** dalle 192 alle 384 ore. Vengono conservati come scaricati, con una griglia propria, il che mantiene piccoli i file.
+- Dati a **0,25 gradi** dall'inizio della previsione alla fine della previsione SOL di quel ciclo. La previsione SOL dura 180 ore (circa 7,5 giorni) dopo il suo ciclo, e la sua fine avanza di 6 ore a ogni nuovo ciclo SOL. Ogni frame a 0,25 gradi viene messo sulla griglia SOL mentre si carica, con lo stesso calcolo usato per current_grib.grb, quindi il vento che AGL usa è il vento in current_grib.grb (ciò che mostra qtVlm) e il meteo in memoria è circa 16 volte più piccolo.
+- Dati a **1 grado** dall'ultimo frame a 0,25 gradi fino alle 384 ore. Vengono conservati come scaricati, con una griglia propria, il che mantiene piccoli i file. Le due parti condividono quel frame, quindi il vento si fonde in modo fluido attraverso l'unione.
 
-Se il numero di giorni richiesti è 8 o meno, vengono scaricati solo i dati a 0,25 gradi. Il grib finale viene reinterpolato per corrispondere alla risoluzione del grib SOL.
+Il Logger ha una riga per ogni nuovo ciclo NOAA, per esempio "NOAA: i frame a 0,25 gradi arrivano a 180 ore dopo il ciclo, dove finisce il grib SOL, e i frame a 1 grado iniziano lì". Se la previsione SOL non dà una lunghezza utilizzabile, AGL usa 192 ore (8 giorni) e la riga ne dice il motivo.
+
+Se il numero di giorni richiesti non va oltre la fine della previsione SOL, vengono scaricati solo i dati a 0,25 gradi. Il grib finale viene reinterpolato per corrispondere alla risoluzione del grib SOL.
 
 ### 7.1.1 CFS: Oltre i 16 Giorni (Solo per i Membri)
 
@@ -39,8 +41,8 @@ Se il computer va in sospensione durante l'orario in cui è atteso un nuovo grib
 Il server crea file nella cartella grib, e nella cartella NOAA sotto di essa.
 
 1.  A_GFS_SOLNOAA\_{race id}\_{grib_time}.grb. Questo è il file composito che può essere utilizzato per il routing, ad es. A_GFS_SOLNOAA_1820_2024070218.grb. A questo file viene aggiunta la pressione al livello medio del mare se tale opzione è selezionata.
-2.  GFS_NOAA\_{race id}\_{grib_time}\_0p25.grb2. Questi sono i dati grezzi a 0,25 gradi per le prime 192 ore, scaricati da NOAA e memorizzati nella cartella grib\NOAA, ad es. GFS_NOAA_1820_2024070218_0p25.grb2
-3.  GFS_NOAA\_{race id}\_{grib_time}\_1p00.grb2. Questi sono i dati grezzi a 1 grado per le ore da 192 a 384, nella cartella grib\NOAA.
+2.  GFS_NOAA\_{race id}\_{grib_time}\_0p25.grb2. Questi sono i dati grezzi a 0,25 gradi fino alla fine della previsione SOL, scaricati da NOAA e memorizzati nella cartella grib\NOAA, ad es. GFS_NOAA_1820_2024070218_0p25.grb2
+3.  GFS_NOAA\_{race id}\_{grib_time}\_1p00.grb2. Questi sono i dati grezzi a 1 grado da lì fino all'ora 384, nella cartella grib\NOAA.
 4.  CFS_NOAA\_{race id}\_{cfs_cycle_time}\_1p00.grb2. Solo per i membri. Sono i dati CFS, un file per ogni ciclo CFS, nella cartella grib\NOAA.
 
 Nota che il grib A può essere caricato e usato non appena viene creato, quindi non c'è bisogno di aspettare il completamento del download NOAA. Conterrà solo i frame fino all'ultimo frame scaricato. Per avere più frame, vedi [7.3.1 current_grib.grb](#731-current_gribgrb).

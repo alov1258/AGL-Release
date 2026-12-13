@@ -65,6 +65,8 @@ Across the top of the DC Data Table is the control panel.
 
 The title bar of the window reads **DC Data Table | <boat> | last updated <time>**. After a GPX route has been loaded it can also end with **| Filter removed N points** and **| N suspect points excluded**.
 
+The table is drawn in the font size you chose and its columns keep their widths. If the columns are wider than the window or the screen, a horizontal scroll bar appears. The window can be resized and is never larger than the screen. The control row fills the window.
+
 ### 6.2.2 Filter Route
 
 A qtVlm GPX route can hold points that add nothing, such as a point a few seconds after the one before it. Left alone, they turn into near duplicate DCs, or into false performance loss blocks. When a GPX route is loaded, AGL takes out:
@@ -215,9 +217,11 @@ The DC Editor opens when you use **Send**, **Send To**, **Send Hr** or **Append*
 
 ### 6.6.2 The Toolbar
 
-From the left, the buttons do what the same buttons do on the Gui toolbar:
+From the left, the buttons do what the same buttons do on the Gui toolbar, apart from the first:
 
+- <img src="../img/icons/filter.png" alt="" class="inline-icon" height="18"> **Filter** takes out of the DC area the DCs that a Set would not send: a DC with the same command and value as the DC before it (a repeat exactly one wake up time later is kept, as a Set keeps it), a DC at the same time as another, and DCs that are already past (they have no effect). No wake up DCs are added. The table shows what is left and, with **Auto check** on, the check runs again so the trace follows. **Undo** undoes the filter in one step, and **Redo** puts it back. Feedback says "Filter removed N DCs", or that there was nothing to remove. It does not touch the server: the Set button is available afterwards, as after any edit.
 - <img src="../img/icons/emblem-important-3.png" alt="" class="inline-icon" height="18"> **Check** checks the DCs. With **Use Performance Loss** ticked, <img src="../img/icons/checkDCPLUpdate16.png" alt="" class="inline-icon" height="18"> **Check PL** is shown as well, and checks them with performance loss (see [5.1.10 Check DCs Button](0500-using-agl.md#5110-check-dcs-button)).
+- **Reset PL** (after the **Check PL** button) puts every PL block back to **Auto** and checks the DCs again (see [6.6.7 Choosing the PL Method](0600-dc-data-table.md#667-choosing-the-pl-method)).
 - <img src="../img/icons/shipwreck_48X48.png" alt="" class="inline-icon" height="18"> the BBQ Checker (<img src="../img/icons/shipwreck_pl.png" alt="" class="inline-icon" height="18"> with performance loss), see [5.2.2 The BBQ Checker](0500-using-agl.md#522-the-bbq-checker).
 - <img src="../img/icons/go-next.png" alt="" class="inline-icon" height="18"> applies the DCs to the server. It is greyed if nothing has changed.
 - <img src="../img/icons/arrow-refresh.png" alt="" class="inline-icon" height="18"> reloads the DCs from the server. If you have changed the DCs, AGL asks first.
@@ -246,6 +250,7 @@ The two tick boxes are **Always on top**, which keeps the window over the others
 | TWD, TWS, SOG | Wind direction, wind speed and boat speed. |
 | LAT, LON | The position, in degrees and minutes. |
 | PL | The performance loss at the DC as a percentage. 100% means no loss. A value under 93% is shown in orange bold. |
+| PL Method | For a PL block, on its first row, which method made the block, for example "Auto: Wiggle V2". Click it to choose another method (see [6.6.7 Choosing the PL Method](0600-dc-data-table.md#667-choosing-the-pl-method)). Shown in the DC Editor only. |
 
 The values come from the last check. The **Columns** button shows or hides all but DC, Date, CMD and Value, and the choice is kept for the race.
 
@@ -264,6 +269,19 @@ The values come from the last check. The **Columns** button shows or hides all b
 A performance loss (PL) block is the group of DCs that carry out a tack or a gybe. The block shows as one DC in the **DC** column: its first DC (the entry DC) holds the number. The PL DCs have a light green background and grey text, and cannot be edited. The last DC of the block (the exit DC) can be edited for its CMD and Value, but not its Date.
 
 To move the block, change the **Date** of the entry DC. The whole block moves with it. To remove a block, delete its entry DC. The PL DCs go with it.
+
+### 6.6.7 Choosing the PL Method
+
+The PL Method column shows, on the first row of each PL block, which method made the block, for example **Auto: Wiggle V2**. **Auto** means the fastest method the last check found. Click the cell for a drop down: **Auto** first, then every method the last check offered for that block, each with the PL it ends with, the number of DCs and the seconds lost against the fastest, for example *Wiggle V2 | 94.1% | 4 DCs | +12 s*. A pivot shows its angle (*Pivot to 52*). The methods are Do Nothing, Head to Wind, Downwind turn, Windward turn, Granny Gybe/Tack, Pivot to, Tack turn, Gybe turn, Gybe 179.99, Wiggle V1 and Wiggle V2.
+
+<img src="../img/screens/gui.dc-editor-plmethod.png" alt="" width="900">
+
+- Picking a method makes that block with the chosen method instead of the fastest, and checks the DCs again, as one edit. Every row of that block turns a stronger green. Picking **Auto** puts the block back to the fastest. A block where **Auto** chose Do Nothing has no drop down; if Do Nothing is forced on a block the block goes, and the plain DC keeps a drop down so that **Auto** can be picked again.
+- The choice belongs to that block only. Move or change the DC (its time, command or value) and the block goes back to **Auto**.
+- If a chosen method is not offered after a check, **Auto** is used, the rows turn amber and the Logger says so. The choice is kept in case the method comes back.
+- If the chosen method is slow enough to run past the next DCs, the last DC it ran over becomes the end of the block and the DCs between are removed (the block is worked out again for that end).
+- **Reset PL** puts every block back to **Auto** and checks the DCs again.
+- The choices stay in the editor until you Set. A Set keeps the choices for the blocks that are in the Set (in the race database), and drops the others.
 
 ### 6.6.6 Deleting DCs
 
