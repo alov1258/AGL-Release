@@ -92,7 +92,7 @@ The DC Data Table is explained in section [6 DC Data Table](0600-dc-data-table.m
 
 **PL threshold (%):** Performance Loss (PL) minimisation will attempt to achieve this number before making the major loss-making manoeuvre. 92.5% is a good number so that recovery does not take one over the 93% threshold.
 
-**Server recovery time (s):** This is used by the PL calculations to calculate how much recovery will occur between DCs. 11 seconds is a good number, and should not be less than the SOL server jump of 10.25 sec.
+**Server recovery time (s):** This is used by the PL calculations to calculate how much recovery will occur between DCs. 11 seconds is a good number. It cannot be less than the SOL server jump of 10.25 sec: a smaller number is refused and goes back, and a smaller value in the ini file is raised to 10.25.
 
 **Check DC frequency (s):** A point will be created at this frequency when driving from one DC to the next.
 
@@ -278,16 +278,6 @@ If you click **Cancel**, AGL keeps the original port and waits for it to become 
 
 **Monitor race messages:** This will monitor the race message feed, and if any new race message arrives, the race information is updated.
 
-**AIS boat list:** The list of boats whose AIS information will be sent in the NMEA feed. If blank, all boats are sent. Selecting the <img src="../img/icons/ais16.png" alt="" class="inline-icon" height="18">icon opens the AIS Boat Chooser. Select the desired boats and click Add. Then click Apply to update the AIS boat list. The icon is on both the Parameters and DC Checker tabs.
-
-***Note:***
-
-1.  This same list is used to populate the Boat Data Table. You should add your own boat to the list.
-
-2.  The boat chooser will not be active until initialisation is complete, as a valid login into the server is required to retrieve the active boats.
-
-<img src="../img/manual/image84.png" alt="" width="411">
-
 ## 3.9 Weather (GRIB)
 
 **NOAA grib download:** Downloads weather files directly from NOAA as they become available when checked.
@@ -295,6 +285,8 @@ If you click **Cancel**, AGL keeps the original port and waits for it to become 
 **Days of weather:** The number of days of NOAA data to download.
 
 **Include pressure (PRMSL):** Get the pressure at mean sea level as well as the wind data?
+
+**Weather fronts:** (Members only; ticked to start with.) Estimates weather fronts from the NOAA 850 hPa temperature and wind and draws them in the graphics (see [5.3.6 Estimated Weather Fronts](0500-using-agl.md#536-estimated-weather-fronts)). It needs **Include pressure (PRMSL)** ticked. Unticked, AGL does not fetch the temperature and draws no fronts, and the **Weather fronts** tick in View Options is greyed too. Ticking it takes the temperature at the next NOAA download, as **Include pressure** does, and unticking it clears the fronts at once. It is greyed for a boat that is not a member.
 
 **Note:** The NOAA server behaviour is explained in [7 NOAA Server](0700-noaa-server.md#7-noaa-server).
 

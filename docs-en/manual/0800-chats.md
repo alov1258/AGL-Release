@@ -2,7 +2,7 @@
 
 The Chats tab in AGL is a replication of the SOL chats. In addition, it has Pushover and Telegram rooms that send you messages about key events such as BBQs, missed marks and Wx arrival, and Telegram lets you answer from your phone. When AGL starts the chats for the first time, it will open with the Pushover and English chats set.
 
-The Chats tab is for members only.
+The Chats tab is for members only. It cannot be chosen until the chat room list has arrived from the server.
 
 <img src="../img/screens/main.chats.png" alt="">
 
@@ -55,7 +55,7 @@ Right-click in the message list for **Reply to** *name* (first in the menu, for 
 
    <img src="../img/screens/po.application.png" alt="">
 
-2. In the hub, open the **Messaging** menu. The window has three tabs: **Pushover**, **Telegram** and **Messages**. Start on the **Pushover** tab. The window can stay open while you work. Your changes are saved a moment after your last key and sent to every running race, so every race uses the same Pushover details.
+2. In the hub, open the **Messaging** menu. The window has four tabs: **Pushover**, **Telegram**, **Messages** and **Translate**. Start on the **Pushover** tab. The window can stay open while you work. Your changes are saved a moment after your last key and sent to every running race, so every race uses the same Pushover details.
 
    <img src="../img/screens/hub.menu-bar.png" alt="" width="600">
 
@@ -169,7 +169,6 @@ You can also send commands back to AGL to control your boat. Commands start with
 | `CC` *degrees* | Steers a course |
 | `TT` *degrees* | Steers a TWA |
 | `CP` / `TP` *degrees* | As `CC` and `TT`, with performance loss |
-| `PS` | Stops the AP |
 | `STATUS` | The boat now |
 | `HELP` | The list of commands |
 
@@ -219,3 +218,51 @@ When finished, type [**sim off**](0900-simulator.md#95-the-commands) in the **Co
 #### 8.1.6.3 Missing the Finish Line
 
 Testing the finish line is similar to Missed Sea Marks. Set the boat on the leg to the finish, and repeat the Missed Sea Marks tests. You can also move the finish to suit your wind conditions.
+
+### 8.1.7 Translating Chat Messages
+
+Each SOL chat room has a **Translate** tick next to **Join** (the Pushover and Telegram rooms do not have it). Ticked, what you type in your own language is translated into the language of the room when you press **Send** the first time. The room's name decides the language (English, Nederlands, Italiano, Francais, Deutsch and so on). A room that is not a language (SailTalk) cannot be ticked, and the tick is greyed when translation has not been set up in the hub. Your own language is the one chosen in the **Language** menu.
+
+- The translation appears in the entry box, so you can read it and change it. Press **Send** again to post it. Press **Esc** to bring your original text back.
+- Messages written by others in the room are shown as before, with a green italic translation into your own language under them. The newest 20 messages are translated when the room is opened. In a room of your own language, a message that looks as if it is in another language (for example French written in an English room) is translated too. Short messages and web addresses are not sent for translation, and no line is shown when Azure finds that the message is already in your language.
+- The tick is kept for each room, in the race's ini file.
+
+**Setting up translation (the hub).** Translation is made by Microsoft Azure, so the chat text is sent to Azure. In a room of your own language only the messages that look foreign are sent, so ordinary messages do not use up the free allowance. In the hub **Messaging** window, open the **Translate** tab.
+<img src="../img/screens/hub.hub-messaging-translate.png" alt="" width="600">
+
+
+1. Make a free Azure Translator resource (the F0 tier gives 2 million characters a month). It must be a **Translator** resource: a Speech or Foundry resource gives error 401. You do this once, on the Azure website:
+
+    **a.** Go to **portal.azure.com** and sign in with a Microsoft account. If you do not have an Azure account, make one first. A new account may ask for a payment card to confirm who you are. The F0 (free) tier does not charge, and it stops at its limit and does not bill you.
+
+    **b.** Type **Translator** in the search box at the top of the portal and choose **Translator** from the list of services. <img src="../img/screens/azure-find-translator.png" alt="" width="700">
+
+    **c.** Do not choose a Speech or a Foundry resource. Click **Create**. <img src="../img/screens/azure-select-translator.png" alt="" width="700">
+
+    **d.** On the **Basics** tab of **Create Translator**, fill in:
+
+    - **Subscription**: your Azure subscription.
+    - **Resource group**: choose an existing group, or click **Create new** and give it a name.
+    - **Region**: choose a region near you (the picture uses Australia East). Write it down. Azure shows it later in lower case without spaces, for example `australiaeast`, and AGL needs it in that form.
+    - **Name**: any name that no one else has used, for example AGL.
+    - **Pricing tier**: **Free F0 (Up to 2M characters translated per month)**.
+
+    <img src="../img/screens/azure-create-translator.png" alt="" width="700">
+
+    **e.** Click **Review + create**, check the summary, then click **Create**. Wait for **Your deployment is complete**, then click **Go to resource**.
+
+    <img src="../img/screens/azure-created-translator.png" alt="" width="700">
+
+    **f.** The resource opens on its **Overview** page. Check that **API Kind** says **TextTranslation** and **Pricing tier** says **Free**. Then click **Click here to manage keys**. (The same page is under **Resource Management > Keys and Endpoint** in the left list.)
+
+    <img src="../img/screens/azure-get-keys-translator.png" alt="" width="700">
+
+    **g.** On **Keys and Endpoint**, click **Show Keys**. Use the copy button beside **KEY 1** (or **KEY 2**; either works) to copy the key. Read the region from **Location/Region** on the same page. Keep the key private: do not post it or put it in a picture, and use **Regenerate Key1** or **Regenerate Key2** if it is ever shown.
+
+    <img src="../img/screens/azure-save-keys-translator.png" alt="" width="700">
+
+2. Paste its key (Key 1 or Key 2) and its region (for example australiaeast) into the tab.
+3. Tick **Activate translation**.
+4. Press **Test**. It translates a sample sentence into the language of the **Language** menu and says whether it worked.
+
+The settings are kept by the hub (the key is encrypted on this computer) and go to every race.

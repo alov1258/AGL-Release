@@ -6,15 +6,17 @@ This chapter describes how AGL is used from day to day: checking your DCs and co
 
 Once initialisation is complete, the DC Checker Tab buttons become enabled. Additionally, any current DCs will be downloaded into the Delay Commands window. The tab should look like this once fully configured.
 
-<img src="../img/screens/main.dc-checker.png" alt="" width="698">
+<img src="../img/screens/main.dc-checker.png" alt="" width="900">
 
 The features of this tab are described below.
+
+**Buttons that wait for data.** A button that needs the weather or the boat data is greyed until they are loaded. **Open DC table** <img src="../img/icons/dc-data-table.png" alt="" class="inline-icon" height="18"> waits for the weather only (not for the DCs). **DC Edit** <img src="../img/icons/dc-edit-table.png" alt="" class="inline-icon" height="18"> and the two waypoint filter buttons (<img src="../img/icons/filter.png" alt="" class="inline-icon" height="18"> and <img src="../img/icons/document-save-5.png" alt="" class="inline-icon" height="18">) wait for the weather and the boat, as the check buttons do. The graphics toolbar follows the same rule for its command buttons (the checks, BBQ, Set waypoints, routes, DC Edit, Set start, the waypoint and polar file buttons and the filters), and they are greyed again while a new polar loads. The view, zoom, AIS, grib and information buttons come on at the same moment the first time and then stay on. The **Leaderboard** tab cannot be chosen until the first complete boat list has arrived, and the **Chats** tab not until the chat room list has arrived from the server.
 
 ### 5.1.1 Context Sensitive Editing Menus
 
 There are two menus that can be used for copy and paste. The first is **Edit** which shows this menu.
 
-<img src="../img/manual/image90.png" alt="" width="119">
+<img src="../img/manual/image90.png" alt="" width="273">
 
 The second can be accessed by right mouse click in the Delay Commands window.
 
@@ -66,9 +68,9 @@ A confirmation popup will be displayed. Yes will delete and No will cancel.
 
 ### 5.1.5 Snapshot Button<img src="../img/icons/camera-photo_go.png" alt="" class="inline-icon" height="24">
 
-This is used for debugging purposes. It writes a copy of the feedback window to a file and is needed to report any strange behaviour.
+This is used for debugging purposes and is needed to report any strange behaviour. It writes the Feedback text, and the same files as **Help > Mail logs...** (the race's logs, the hub logs and the state and about files, with keys, tokens and passwords removed), into one zip file in the race folder. No mail is opened and no folder window shows. Feedback says when the zip has been written. The Logger tab has a snapshot button of its own, which writes a text file.
 
-The snapshot file name will be similar to *snapshot_935_2016_05_25_0_28.txt* being made up of “snapshot\_&lt;Race_ID&gt;\_&lt;YYYY_MM_DD_HH_MM&gt;.txt”.
+The zip is named *feedback\_&lt;Race_ID&gt;\_&lt;date&gt;.zip*, for example *feedback_935_2026_12_11_14_52.zip*.
 
 ### 5.1.6 Display Graphics Button<img src="../img/icons/applications-internet.png" alt="" class="inline-icon" height="24">
 
@@ -76,7 +78,7 @@ Will display the OpenGL Graphics window.
 
 **Note:** Scaling has been applied to the course waypoints in the classic graphical checker. The cross size is 10 metres across. The OpenGL crosshairs box is 10 m across as shown in the next figure.
 
-<img src="../img/manual/image96.png" alt="" width="587">
+<img src="../img/manual/image96.png" alt="" width="900">
 
 The <img src="../img/icons/reset_graphics.png" alt="" class="inline-icon" height="18"> button restarts the graphics window (it can lock up and hang; this fixes the issue)
 
@@ -96,7 +98,7 @@ The diagram also shows the Max VMG lines for both beating and running. The max S
 
 This will launch the DC Data Table. Operation is described in section [6 DC Data Table](0600-dc-data-table.md#6-dc-data-table).
 
-<img src="../img/manual/image100.png" alt="" width="602">
+<img src="../img/manual/image100.png" alt="" width="900">
 
 ### 5.1.10 Check DCs Button <img src="../img/icons/emblem-important-3.png" alt="" class="inline-icon" height="24">
 
@@ -104,7 +106,7 @@ This button will take whatever DCs are shown in the DC window and convert them i
 
 **OpenGL Version of The DC Checker**
 
-<img src="../img/manual/image101.png" alt="" width="593">
+<img src="../img/manual/image101.png" alt="" width="900">
 
 **Note:** If the first DC time falls inside the haulback period (one hour before the race start), the trace is modified to reflect the result in the real race. No changes are made to the actual DCs. This works in the following way.
 
@@ -114,11 +116,11 @@ We can now talk about what each of the parameters does, and how it works.
 
 If the waypoint is highlighted in purple, the boat will be sailing **to** that waypoint outside the optimal TWA range. If the waypoint is highlighted orange, performance loss minimisation is possible for that DC.
 
-<img src="../img/manual/image102.png" alt="" width="595">
+<img src="../img/manual/image102.png" alt="" width="900">
 
 The same DCs conditioned for performance loss look like this. Notice that the performance loss is 2% less at 05:41:11 (95.3% vs 93.2%).
 
-<img src="../img/manual/image103.png" alt="" width="595">
+<img src="../img/manual/image103.png" alt="" width="900">
 
 With **Use Performance Loss** ticked there are two Check buttons. The plain **Check** <img src="../img/icons/emblem-important-3.png" alt="" class="inline-icon" height="18"> checks the DCs exactly as the server holds them and changes nothing in the DC area. **Check PL** <img src="../img/icons/checkDCPLUpdate16.png" alt="" class="inline-icon" height="18"> works out the performance loss manoeuvres and adds the PL DCs to the DC area. It writes to the DC area only after a real change: a move, an edit, an insert, a delete, Condition, Undo or Redo. With **Use Performance Loss** off there is just the one Check button.
 
@@ -134,7 +136,7 @@ When a DC is reached, it is named in full. 07/14 01:29:52/-165.0/98.7/4.3/9.5/89
 
 **Note:** Waypoints shown in this colour are being sailed outside the optimal TWA range.
 
-<img src="../img/manual/image106.png" alt="" width="587">
+<img src="../img/manual/image106.png" alt="" width="900">
 
 **Calculation duration (s):** This parameter (in seconds) determines how often the boat is advanced. Similar concept to the server jump. The points generated are not plotted, but are used to determine the coordinates of each waypoint, by sampling TWS and TWD after each advance and then using those numbers for the next advance.
 
@@ -143,6 +145,12 @@ When a DC is reached, it is named in full. 07/14 01:29:52/-165.0/98.7/4.3/9.5/89
 **Display boat position:** This is used when the boat is a long way away from the DCs of interest. It will not be plotted or considered in producing the route.
 
 **Note:** If the boat is currently TWA 0, it means it is not moving. The only action that can be taken is to advance the clock to the first DC time, and assume that the boat will start moving on that course at that time. The start point will therefore be the current boat position, and the time of the first DC.
+
+### 5.1.11 When SailOnline Does Not Answer
+
+While the SailOnline server is not answering (time outs, no connection, server errors), the Feedback area does not show a line for every try. It shows one line, **Server not responding 45s elapsed**, counted up every second. If another line is written, the count carries on in a new line below it. When the server answers it shows **Server working again after 130s**. The traces are only asked for every few minutes, so they do not start or keep the count. The frame of all windows turn magenta whilst the server is not responding.
+
+The Logger has one line when each kind of request first fails (boat position, chat rooms, boat list, traces, race list, race messages, DC list, DC set, DC delete and file download) and one when that kind works again. A DC that could not be set is still tried until it is sent. After a failed delete, and whenever the DC list is read back after a delete, AGL checks the list: a deleted DC that is still on the server is deleted again until it has gone, and Feedback says so.
 
 ## 5.2 Checking the Course
 
@@ -286,6 +294,11 @@ A **Shift + left** mouse click copies the current mouse coordinates to the paste
 
 A plain left click no longer copies the coordinates.
 
+#### 5.3.1.3 The Graphics Window
+
+The graphics window opens at the size and place it had the last time, on whichever screen it was, and maximised if it was. Each race folder keeps its own. If less than half of that place is on a connected screen, for example because a screen has been unplugged, it opens in the default place. There is nothing to set.
+
+
 ### 5.3.2 View Options
 
 The <img src="../img/icons/view-options-eye-blue-48.png" alt="" class="inline-icon" height="18"> button on the graphics toolbar opens the View Options form. It stays open while you work, so you can switch things on and off and watch the graphics change. **Close** closes it.
@@ -297,24 +310,24 @@ The <img src="../img/icons/view-options-eye-blue-48.png" alt="" class="inline-ic
 Each check box switches one thing on or off in the graphics.
 
 - **Predictor** shows the predictor line.
-- **AIS boats** shows the boats in the AIS list.
-- **AIS traces** shows the traces of the AIS boats.
-- **Show other boat names** shows the names of the boats that are not in the AIS list. The boats in the AIS list always show their names.
+- **Show weather** turns all the weather layers off and on together: the wind barbs, wind speed numbers, isotachs and isobars (with their numbers and the H and L marks). It is ticked to start with and is kept for the race. The ticks of the layers are not changed, so ticking **Show weather** again brings back only what was showing before. While it is not ticked the layer ticks and **Isobar spacing** are greyed. The Show / Hide weather button on the graphics toolbar is the same setting.
+- **Weather fronts** (members only) shows the estimated weather fronts (see [5.3.6 Estimated Weather Fronts](0500-using-agl.md#536-estimated-weather-fronts)). It is greyed while **Show weather** is not ticked, or while **Include pressure (PRMSL)** or **Weather fronts** is not ticked on the Parameters tab (see [3.9 Weather (GRIB)](0300-configuration.md#39-weather-grib)).
+- **Grib slider bar** shows or hides the grib slider bar (see [5.3.5 The Grib Slider Bar](0500-using-agl.md#535-the-grib-slider-bar)). Hiding it puts the weather back to now. It is kept for the race.
 - **Wind barbs** shows the wind barbs.
 - **Wind speed** shows the wind speed numbers.
 - **Isotachs** shows lines of equal wind speed.
-- **Isobars** shows lines of equal pressure. **Isobar spacing (hPa)** sets the pressure between the lines, from 1 to 50.
+- **Isobars** shows lines of equal pressure, with their numbers and the H and L marks. **Isobar spacing (hPa)** sets the pressure between the lines, from 1 to 50.
 - **Race DC Trace** shows the DCs that have fired in this race (see [5.3.3.3 Race DC Trace](0500-using-agl.md#5333-race-dc-trace)).
 - **Labels** shows the DC labels, set up in [5.3.2.3 DC Labels](0500-using-agl.md#5323-dc-labels).
 - **Fill land polygons** fills the land shapes.
 
-The display below shows AIS boats and their traces, and the predictor line. The number beneath each AIS boat is their current position. The four numbers below your own boat are position, TWA, SOG and performance loss.
+The display below shows AIS boats and their traces (set on the AIS form), and the predictor line. The number beneath each AIS boat is their current position. The four numbers below your own boat are position, TWA, SOG and performance loss.
 
-<img src="../img/manual/image120.png" alt="" width="601">
+<img src="../img/manual/image120.png" alt="" width="900">
 
 Also, if your boat is in the AIS list, it will be shown in black in the position that it was when all the other AIS boats were updated. This is the actual position of your boat relative to the others shown on the screen.
 
-<img src="../img/manual/image121.png" alt="" width="532">
+<img src="../img/manual/image121.png" alt="" width="900">
 
 **Wind barb size and spacing:** the **Wind barbs** box sets how big the barbs are (**Barb size**, 10 to 300 pixels) and how far apart they are (**Barb spacing**, 20 to 1000 pixels). The **-** and **+** buttons make the value 1.1 times smaller or larger with each click, or you can type a value. The graphics change at once, and the values are saved. They are also on the Parameters tab (see [3.10 Graphics](0300-configuration.md#310-graphics)).
 
@@ -343,13 +356,15 @@ Whenever you check, change or set the DCs, AGL draws the result in the graphics 
 
 <img src="../img/screens/gfx.traces.png" alt="" width="450">
 
-- The bold first row is the **current** trace, the latest thing done. It has a **Show** tick like the others. It is ticked again for every new current trace, so it is never left hidden by mistake. Untick it to look at an earlier trace more closely.
+- The bold first row is the **current** trace, the latest thing done. It has a **Show** tick like the others. It is ticked again for every new current trace, so it is never left hidden by mistake. Untick it to look at an earlier trace more closely. Unticking it also hides the points and labels (the name or DC number, and the command) that belong to it, and ticking it brings them back.
 - The other rows are earlier traces. Tick **Show** to compare them with the current one. **Event** says what was done, and **Time (UTC)** when. **Set** is the time of a Set. **Colour** is the colour of the trace.
 - **Text** shows the labels on the trace. When it is ticked the labels show the fields chosen in [5.3.2.3 DC Labels](0500-using-agl.md#5323-dc-labels), and when it is not ticked they show only the times.
 - Each trace keeps the red BBQ dots found for it. When several traces are shown, each has its own dots, and a trace that is not shown has no dots. The current trace shows the dots of the last BBQ check. Sets read back from the database have no dots.
 - **Show the ticked traces with the current one** switches the compared traces on and off. It does not affect the current trace.
 - **Reset** removes all the traces except the current one and the Sets. **Clear** removes the traces that are ticked **Show**. The current trace always stays. Click a row to select it (it is highlighted, one row at a time, and stays selected when the list refreshes).
-- **Export GPX...** saves the selected trace as a GPX file in the race folder, in the same layout as the Stored Sets export: one route, with the DC number as the name of each point. Only the DCs are written. The file is named "Trace &lt;race&gt; &lt;event&gt; &lt;time&gt;.gpx".
+- **Export GPX...** saves the selected trace as a GPX file in the race folder, named "Trace &lt;race&gt; &lt;event&gt; &lt;time&gt;.gpx". Any trace in the list can be exported. A trace with DCs is written as one route, with the DC number as the name of each point, and only the DCs. A trace with no DCs (waypoints, VMG waypoints and the like) is written as one route with every point of its line: a point keeps its waypoint name where it has one and is otherwise numbered, and the time and the boat values (TWA, TWS, COG, SOG and PL) are included where the trace has them. A trace with nothing to write says so.
+
+The **Show** ticks of this form change only the traces. The active route, and the routes ticked **Show** on the Routes and Waypoints form, stay on the chart, and a route being edited is drawn on top of the traces. A route that is neither active nor ticked **Show** is seen only as a trace.
 
 A trace is made only for what you do: Send, an edit (Move, Change Sign, Condition, Delete, Insert, or an edit in the DC Editor), Undo or Redo, a Check or BBQ check, and a Set. A check that AGL makes by itself is shown only while it is the last thing done, and goes as soon as you make a real trace. A Set that AGL makes by itself (Condition DCs after new weather, or Set Anyway) is labelled **Set AGL**; a Set you make is labelled **Set**.
 
@@ -382,7 +397,64 @@ A DC that fires while a Set is being sent (a Set can take minutes) is recorded o
 
 #### 5.3.3.4 Boat Traces
 
-The traces of the AIS boats and of your own boat are kept for the whole race, in `db/traces_<race id>.db` in the race folder. The server cuts the old part of long traces, but AGL keeps what it has had, and adds what the server sends each time it loads the traces. The whole trace is drawn, also after AGL has been closed and started again. A stretch with no points, because AGL was off and the server had already cut it, is drawn as a gap and filled in when the server's traces arrive. The record is for viewing only. It can be deleted after the race.
+The traces of the AIS boats and of your own boat are kept for the whole race, in `db/traces_<race id>.db` in the race folder. The server cuts the old part of long traces, but AGL keeps what it has had, and adds what the server sends each time it loads the traces. The whole trace is drawn, also after AGL has been closed and started again. A stretch with no points, because AGL was off and the server had already cut it, is drawn as a gap and filled in when the server's traces arrive. At the haulback (the hour before the start, when the server sends clean traces) AGL clears the traces it had kept, so the traces build up from the start line and nothing from before the start is shown. The record is for viewing only. It can be deleted after the race.
+
+### 5.3.4 The AIS Form
+
+The AIS boats are the boats AGL draws with a name and a trace, and sends in the NMEA feed. Two buttons on the graphics toolbar, after the **Traces** button, deal with them. The AIS boats button <img src="../img/icons/ais16.png" alt="" class="inline-icon" height="18"> (it shows <img src="../img/icons/ais-off.png" alt="" class="inline-icon" height="18"> while the AIS boats are off) switches the AIS boats on and off (switching them off also switches their traces off). The AIS form button <img src="../img/icons/ais-config.png" alt="" class="inline-icon" height="18"> opens the AIS form, which is not modal and keeps its position and size for each race.
+
+<img src="../img/screens/gfx.ais-form.png" alt="" width="350">
+
+The **Show** box holds:
+
+- **AIS boats** shows the boats in the AIS list.
+- **AIS traces** shows the traces of the AIS boats.
+- **Show other boat names** shows the names of the boats that are not in the AIS list. The boats in the AIS list always show their names.
+- **Show other boats** is ticked to start with. Unticked, only the AIS boats and your own boat are drawn; ticked, every boat is drawn.
+
+The **Boats** box lists the boats of the race with **Posn**, **Name** and an **AIS** tick. The **Filter** box shows only the boats whose name contains the text you type, in upper or lower case, as you type. Ticking a boat adds it to the AIS list and unticking it takes it off. Your own boat is always ticked. The AIS names are in bold. The tick is the same list as on the Leaderboard tab (see [5.7 The Leaderboard Tab](0500-using-agl.md#57-the-leaderboard-tab)), so a change in one shows in the other.
+
+Double-click a boat row (not the AIS tick), or right-click it and choose **Centre**, to move the graphics so that the boat is in the middle. The zoom is kept. On your own boat it centres on your boat.
+
+### 5.3.5 The Grib Slider Bar
+
+The grib slider bar is a second toolbar under the graphics toolbar. It can be torn off, like the toolbar. It shows the weather, and a boat on each trace, at a time you choose. All times are UTC. It is shown to start with. Untick **Grib slider bar** in [5.3.2 View Options](0500-using-agl.md#532-view-options) to hide it; the weather then goes back to now. The setting is kept for the race.
+<img src="../img/screens/gfx.grib-time-bar.png" alt="" width="900">
+
+- The **slider** has a red mark for each grib frame, a mark for each day and a blue mark for now. Click or drag it to choose the time. The readout beside it says how far the weather runs, when it was issued, the chosen time and the hours from now.
+- **Frame** lists the times of the frames. Choose one to go to it.
+- **Play / pause** moves the time forward, one step of **Use ... steps** (from 10 minutes to 24 hours) every second. Boats, slider and weather are redrawn at half the graphics frame rate, so a slow computer moves in bigger jumps at the same speed. Play pauses by itself when the boat reaches the end of the last trace it travels on, and the boat stays at the end; it does not pause if it was started beyond that end.
+- The buttons **|◀**, **◀◀**, **▶▶** and **▶|** go back to now (the weather follows the clock again), back one step, forward one step and to the end of the weather.
+- **Range** limits the slider to 1, 3, 7 or 14 days, or **All**.
+- **Follow boat** pans the chart so that the boat stays at the same place on the screen while a time is chosen. A boat that is on the screen when you tick it is held where it is, and one that is off the screen is brought to the middle. If you drag or zoom the chart, the boat is held at its new place. It follows the current trace. Before the trace starts or after it ends the chart stays still. The tick is greyed when no shown trace has times. Going back to now with **Follow boat** ticked also moves the chart so that the real boat is at the place where the followed boat was held.
+- **Show values** writes four lines below each boat: the date (UTC), the TWA in degrees (negative is port), and the SOG and TWS in knots. They are the values of the trace leg the boat is on, and a minus sign means the trace has no value there.
+
+<img src="../img/screens/gfx.grib-slider-boat.png" alt="" width="900">
+
+
+
+A boat is put on each shown trace at the chosen time. There is none on a trace that does not cover that time. The weather is drawn at the chosen time. While the bar plays, or the slider is dragged, the isobars and isotachs are drawn a little coarser so that they keep up when zoomed out, and the weather is drawn without holding up the rest of the window. They are drawn fully again when you stop. The qtVlm toolbar icons are not updated while the bar plays and catch up within a couple of seconds of pausing.
+
+The step, the range, **Follow boat** and **Show values** are kept between sessions. The time itself is not: the bar starts at now. **Set Grib Date** in the right click menu moves the weather in the same way.
+
+### 5.3.6 Estimated Weather Fronts
+
+Members see estimated weather fronts on the graphics, with the weather of the grib time (the grib slider bar and **Set Grib Date** move them). A **cold front** is a blue line with blue triangles on the side it moves toward (the warm air), a **warm front** is a red line with red half circles on the side it moves toward (the cold air), and a **stationary front** is a purple line with triangles and half circles alternating. Occluded fronts are not shown.
+
+<img src="../img/screens/gfx.fronts.png" alt="" width="900">
+
+The fronts are estimates. AGL does not read them from a forecast chart. It works them out from two NOAA fields it fetches for every frame: the air temperature at 850 hPa (about 1,500 m up, above the friction layer and the day and night swing of the surface) and the wind at 10 m.
+
+1. The temperature is smoothed (over about 100 km) so that small features do not make fronts.
+2. A front is where the temperature changes fastest across the map. AGL finds the line along which the temperature change is steepest and keeps only the parts where the change is at least about 1.7 degrees in 100 km.
+3. Short pieces (under about 600 km) are dropped.
+4. Each piece is named from the 10 m wind across it. Wind blowing across the line from the cold side to the warm side means the cold air is advancing, a cold front. Wind blowing the other way means a warm front. Where the wind across the line is weak the front is stationary.
+5. The fronts are worked out for the time shown. AGL blends the temperature of the two weather frames either side of that time (in 30 minute steps) and uses the wind of that time, so the fronts move smoothly as the grib slider bar plays. They are worked out in the background, so the old fronts stay on the chart for a moment until the new ones are ready. Where the weather changes from one grid to another (0.25 degree to 1 degree, and the CFS frames), or the frames are more than 12 hours apart, the nearest frame is used, so the fronts can step at those points.
+
+Occluded fronts and troughs are not found, a weak front can be missed, and fronts can appear over land and in the tropics that a forecaster would not draw.
+
+**Weather fronts** is ticked in two places: on the Parameters tab (see [3.9 Weather (GRIB)](0300-configuration.md#39-weather-grib)), which decides whether the temperature is fetched at all, and in View Options, which shows or hides the fronts. The fronts need **Include pressure (PRMSL)** ticked. The temperature is a small separate request to NOAA beside the wind one. It is kept in a file of its own for each cycle in the NOAA grib folder (the NOAA file name with NOAA changed to FRT, for example GFS_FRT_..._0p25.grb2) and read from there after a restart, so only the frames that are missing are fetched. Kept files older than 3 days are deleted.
+
 
 ## 5.4 OpenGL Graphics Specific Commands
 
@@ -430,11 +502,17 @@ The <img src="../img/icons/kgpg_edit.png" alt="" class="inline-icon" height="18"
 
 The <img src="../img/icons/filter.png" alt="" class="inline-icon" height="18"> shows the active route with any redundant waypoints left out, using a filter tolerance. It changes nothing. The next <img src="../img/icons/document-save-5.png" alt="" class="inline-icon" height="18"> does the same, and then takes the redundant waypoints out of the active route.
 
-The <img src="../img/icons/view-options-eye-blue-48.png" alt="" class="inline-icon" height="18"> button opens the View Options form, where the predictor line, AIS boats and traces, wind barbs, race DC trace, DC labels, land fill and the graphics font are set. See [5.3.2 View Options](0500-using-agl.md#532-view-options).
+The <img src="../img/icons/view-options-eye-blue-48.png" alt="" class="inline-icon" height="18"> button opens the View Options form, where the predictor line, the weather layers and fronts, the grib slider bar, wind barbs, race DC trace, DC labels, land fill and the graphics font are set. See [5.3.2 View Options](0500-using-agl.md#532-view-options).
+
+The next button, **Show weather** <img src="../img/icons/showGrib.png" alt="" class="inline-icon" height="18"> / **Hide weather** <img src="../img/icons/hideGrib.png" alt="" class="inline-icon" height="18">, turns all the weather layers off and on, as the **Show weather** tick of View Options does (the two stay in step). Its icon shows what a click does: a crossed-out map while the weather is shown (Hide weather), a plain map while it is hidden (Show weather).
 
 The <img src="../img/icons/zoom-plus.png" alt="" class="inline-icon" height="18"> and <img src="../img/icons/zoom-minus.png" alt="" class="inline-icon" height="18"> buttons zoom in and out about the middle of the graphics view, by the **Zoom step** set on the Parameters tab. The <img src="../img/icons/zoom-fit-best.png" alt="" class="inline-icon" height="18"> fits the view to the trace of the last check, and the <img src="../img/icons/zoom-reset.png" alt="" class="inline-icon" height="18"> fits it to the race area (the pink box).
 
+The button <img src="../img/icons/trace-on-off.png" alt="" class="inline-icon" height="18"> to the left of **Traces** takes off every **Show** tick in the Traces form, the current trace included, and turns grey. Pressed again it puts the same ticks back. A new trace made while they are off is shown as usual. **Clear** (and **W**) or a change of boat forgets the held ticks.
+
 The **Traces** button opens the Traces form (see [5.3.3 Traces](0500-using-agl.md#533-traces)).
+
+The AIS boats button <img src="../img/icons/ais16.png" alt="" class="inline-icon" height="18"> and the AIS form button <img src="../img/icons/ais-config.png" alt="" class="inline-icon" height="18">, after the **Traces** button, are described in [5.3.4 The AIS Form](0500-using-agl.md#534-the-ais-form). The grib slider bar has its own toolbar (see [5.3.5 The Grib Slider Bar](0500-using-agl.md#535-the-grib-slider-bar)).
 
 The <img src="../img/icons/DCtrace.png" alt="" class="inline-icon" height="18"> button turns the grey DC trace on and off. See [6.3.1 How it works](0600-dc-data-table.md#631-how-it-works).
 
@@ -466,7 +544,7 @@ A mouse right click in the graphics window will invoke a quick menu of options. 
 
 *The menu with DCs Active, Routes Active and Neither Active.*
 
-Some items are always shown: Steer, Tack, Gybe, Max Up, Max Down, Set Grib Date, VMG, Undo, Redo, Centre Boat, Fit Screen, Info, Clear and Cancel. **Set DC Active / Set WP Active** and **Switch CMD** are shown only when a DC trace is on the chart. With no DC trace on the chart the DC edit button is greyed.
+Some items are always shown: Steer, Tack, Gybe, Max Up, Max Down, Set Grib Date, VMG, Undo, Redo, Centre Boat, Fit Screen, Info, Clear and Cancel. **Set DC Active / Set WP Active** and **Switch CMD** are shown only when a DC trace is on the chart. With no DC trace on the chart the **DC Edit** button <img src="../img/icons/dc-edit-table.png" alt="" class="inline-icon" height="18"> is greyed.
 
 The other items depend on what you are working on. A dash means the item is not shown, and "greyed" means it is shown but cannot be chosen.
 
@@ -481,7 +559,8 @@ The other items depend on what you are working on. A dash means the item is not 
 | Insert         | ✓ (DCs) | ✓ | greyed |
 | Move           | ✓ (DCs) | ✓ | greyed |
 | Delete         | ✓ (DCs) | ✓ | greyed |
-| WP On/Off, Condition, Condition All, maxVMG | ✓ | – | – |
+| Switch Sign, Condition, Condition All, maxVMG | ✓ | – | – |
+| WP On/Off | – | ✓ | greyed |
 
 **Switch CMD** can be chosen when DCs are Active or there is an active route. The active route always shows its waypoints.
 
@@ -513,7 +592,9 @@ With DCs Active, **Insert**, **Move** and **Delete** work on DCs instead. Follow
 
 3.  A DC inside a PL block is not moved on its own. The entry DC of the block carries the DC's number, and moving it moves the whole block. The PL DCs and the exit DC are labelled PL and cannot be picked.
 
-**WP On/Off:** Shown with DCs Active. It switches the sign on a TWA DC. Follow the prompts in the top right corner
+**Switch Sign:** Shown with DCs Active. It switches the sign on a TWA DC. Follow the prompts in the top right corner
+
+**WP On/Off:** Shown with Routes Active. Choose it, click the waypoint, and click again to confirm: the waypoint is switched off (marked passed, with a ! before its name) or on again.
 
 **Switch CMD:** DC only. Toggles CC and TWA and updates value accordingly. Follow the prompts in the top right corner.
 
@@ -551,7 +632,7 @@ When the Simulator is running, an additional item, **Move Mark**, is added to th
 
 The course setter is invoked with the letter C. Move the mouse until the desired course is found and left click with the mouse.
 
-<img src="../img/manual/image142.png" alt="" width="593">
+<img src="../img/manual/image142.png" alt="" width="900">
 
 The mouse click pops the setter form.
 
@@ -577,9 +658,9 @@ The DC Checker has been enhanced to include the danger point, inside which the e
 
 <img src="../img/manual/image153.png" alt="" width="597">
 
-### 5.4.6 AIS Button <img src="../img/icons/ais16.png" alt="" class="inline-icon" height="24">
+### 5.4.6 AIS Buttons <img src="../img/icons/ais16.png" alt="" class="inline-icon" height="24">
 
-Opens the AIS Boat Chooser. Select the desired boats and click Add. Then click Apply to update the AIS boat list. The icon is on both the Parameters and DC Checker tabs.
+The AIS boats button <img src="../img/icons/ais16.png" alt="" class="inline-icon" height="18"> and the AIS form button <img src="../img/icons/ais-config.png" alt="" class="inline-icon" height="18"> on the graphics toolbar switch the AIS boats on and off and open the AIS form (see [5.3.4 The AIS Form](0500-using-agl.md#534-the-ais-form)). The AIS boat list button and the AIS Boat Chooser of earlier versions are gone. Choose the AIS boats with the **AIS** tick on the AIS form or on the Leaderboard tab (see [5.7 The Leaderboard Tab](0500-using-agl.md#57-the-leaderboard-tab)).
 
 ### 5.4.7 Boat Data Table Button <img src="../img/icons/boat-data-table.png" alt="" class="inline-icon" height="24">
 
@@ -655,28 +736,33 @@ The form lists only what belongs to the race area: the routes whose waypoints ar
 
 - **Active:** the route the commands use. Only one route can be ticked.
 - **Show:** tick it to draw the route on the graphics. Waypoints start hidden; the waypoints of a shown route are drawn with the route anyway. The active route is drawn blue, and each other shown route takes the next free colour. The **Colour** box shows it.
-- **Name:** click to rename the route. Names must be different from each other and cannot contain `!`.
+- **Name:** click to rename the route. Route names must be different from each other and cannot contain `!`.
 - The waypoints a route has passed are ticked **Passed**, and the segments leading to them are grey. **Clear Passed** unticks them.
 
-**Waypoints list.** Select a route to see its waypoints. You can change the name of a waypoint of your own, and its Lat and Lon (inside the race area only). **In routes** says how many routes use a waypoint. A waypoint of a route shows its command, for example `WP10 (+P)`.
+**Waypoints list.** Select a route to see its waypoints. The **ID** column after the name is the number that identifies the waypoint: waypoint names no longer have to be different, so two waypoints can have the same name. The graphics labels, the edit forms and the hub show the real name. You can change the name of a waypoint of your own, and its Lat and Lon (inside the race area only). **In routes** says how many routes use a waypoint. A waypoint of a route shows its command, for example `WP10 (+P)`.
 
 **Buttons:**
 
-- **Import** reads a GPX file into a route (an older .wpt file can also be imported). If a name is already in use, AGL asks what to do. A route that crosses the edge of the race area is not imported, but the waypoints of it that are inside are added as free waypoints.
+- **Import** reads a GPX file into a route (an older .wpt file can also be imported). A waypoint with the same name at the same place is reused; otherwise a new waypoint is made with that name, so a name already in use is accepted and AGL does not ask. A route that crosses the edge of the race area is not imported, but the waypoints of it that are inside are added as free waypoints.
 
-  <img src="../img/screens/dlg.routes-an-imported-route-crosses-the-race-area.png" alt="" width="700">
+  <img src="../img/screens/dlg.routes-an-imported-route-crosses-the-race-area.png" alt="" width="500">
 
 - **Export GPX** saves the selected route as a GPX file.
 - **New route** asks for a name, makes an empty route and makes it the active route. Put waypoints in it with **Insert**, **New** and **Add** on the graphics.
-- **Copy route** makes a copy of the selected route together with a copy of each of its waypoints. A form asks for the route name, a waypoint prefix and a waypoint suffix, which are added to the name of every new waypoint. One of them is needed. If any new name is already in use, nothing is copied and the form lists the names.
+- **Copy route** makes a copy of the selected route together with a copy of each of its waypoints. Every waypoint of the copy is a new waypoint, and it keeps its name unless a waypoint prefix or suffix is given on the form, which is then added to the name. A prefix or suffix is not needed. If the route name is not changed, the prefix and suffix are added to it too, and a number when the name is taken.
 
-  <img src="../img/screens/gui.copy-route.png" alt="" width="501">
+  <img src="../img/screens/gui.copy-route.png" alt="" width="500">
 
 - **Delete route** deletes the selected routes, after one question.
-- **Delete waypoint** and **Copy waypoint** work on the selected waypoints.
+- **Delete waypoint** deletes every selected waypoint, after one question that lists them (up to 15 names, then a count). Course waypoints in the selection are skipped, and the question says so. A waypoint that a route still uses is not deleted: one message after the others lists those waypoints and why.
+- **Copy waypoint** works on the selected waypoints.
 - **Refresh** reads the lists again. It is rarely needed.
 
 When you open a race that has routes from earlier years, the form can move them to this race (**Yes**, **No**, **Always** or **Never**).
+
+The divider between the upper part (routes) and the lower part (waypoints) of each tab can be dragged. Neither part can be made smaller than about three rows, and the position is kept for the race (the Routes tab and the Deleted tab separately).
+
+Every file chooser AGL opens (import a route, export GPX, the race folder chooser and the others) opens at the size it was last closed at. Drag it bigger once and it stays bigger. One size is shared by all of them, and is kept in `hub.properties` as `chooserSize=width,height`. Delete that line to go back to the default.
 
 #### 5.5.1.1 The Deleted Tab
 
@@ -686,9 +772,13 @@ Nothing you delete is lost at once. The **Deleted** tab lists the routes and way
 
 - Tick **Select** for the routes or waypoints you want. For a route, **Waypoints** also brings back its deleted waypoints.
 - **Restore** puts them back.
-- **Delete...** deletes them for good, after asking. The question gives the true number.
+- **Delete...** deletes them for good, after asking. The question gives the true number. When routes are deleted without their **Waypoints** tick, it also says how many of their waypoints will be disconnected and have to be deleted by hand (waypoints that no other route uses and that the delete does not remove).
 - **Merge duplicates** merges duplicate entries.
 - **Select All** and **Clear All** are in the right click menu of the lists.
+
+The question when some waypoints would be left without a route:
+
+<img src="../img/screens/dlg.routes-delete-for-good-waypoints-left-over-deleted-tab.png" alt="" width="450">
 
 #### 5.5.1.2 Changing the Waypoints of a Route
 
@@ -703,6 +793,11 @@ Each change is saved at once. The **Passed** tick stays with its row when it is 
 
 The name and position belong to the waypoint, so a rename or a move changes the waypoint in every route that uses it. The control and the start time belong to this row of this route only.
 
+#### 5.5.1.3 The Course Route
+
+When a race starts, AGL makes a route called Course_&lt;race id&gt; from the marks of the course. Where a mark on land must be rounded, the waypoint also gets the side to leave it on (a control of CP&lt;~ for port or CP&gt;~ for starboard). Marks you pass are marked **Passed**. Where the start and the finish are the same waypoint, passing the start marks only the start as passed, and the finish is passed at the finish. The start mark shows as passed only once the boat itself has started, and after a new registration every mark of the course route shows as not passed again. A Course route that already exists keeps its controls until it is deleted and made again.
+
+
 ### 5.5.2 The Active Route
 
 There are three ways to choose the active route:
@@ -713,7 +808,7 @@ There are three ways to choose the active route:
 
 The old active route stays shown when another becomes active, so you can switch between two routes quickly with **Set Active**. Hide a route with its **Show** tick, or take it off with **Clear** (Clear never hides the active route). A **Set Active** also clears the undo list, because Undo belongs to the route that was being edited.
 
-The active route is the route that **Verify Course**, the waypoint run and **Timed Race** use. The route box those commands read follows the active route by itself, so there is nothing to choose in a box.
+The active route is the route that **Verify Course** <img src="../img/icons/waypoint-icon-ok-v.png" alt="" class="inline-icon" height="18"> and **Waypoint To DC** <img src="../img/icons/convert-vmg-waypoint-to-dc.png" alt="" class="inline-icon" height="18"> work on. The route box those commands read follows the active route by itself, so there is nothing to choose in a box.
 
 <img src="../img/screens/gfx.two-routes.png" alt="" width="600">
 
@@ -835,7 +930,7 @@ After checking that the waypoints produce the desired result, the <img src="../i
 
 ### 5.5.7 Waypoints and Routes in the Hub
 
-The hub has a **Routes > Waypoints and Routes...** window that shows the routes and waypoints of every race, with a **Race** column and no race area filter. Use it to clear out the routes and waypoints of old races. There is no import in this window.
+The hub has a **Routes > Waypoints and Routes...** window that shows the routes and waypoints of every race, with a **Race** column, an **ID** column after each waypoint name and no race area filter. Use it to clear out the routes and waypoints of old races. There is no import in this window.
 
 <img src="../img/screens/hub.hub-waypoints-routes.png" alt="" width="700">
 
@@ -928,3 +1023,18 @@ Provided the file format matches these requirements, the loader should work.
 
 The **Parameters** tab has a field called **DC import date format.** This is used to specify the date format of the DC import file. From qtVlm, csv route export, these will typically be either dd/MM/yyyy HH:mm or MM/dd/yyyy HH:mm. Other formats can be defined as per [SimpleDateFormat (Java SE 25 & JDK 25) (oracle.com)](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/text/SimpleDateFormat.html).
 
+
+## 5.7 The Leaderboard Tab
+
+The **Leaderboard** tab sits before the **Chats** tab. It cannot be chosen until the first complete boat list has arrived from the server.
+<img src="../img/screens/main.leaderboard.png" alt="" width="900">
+
+The toolbar has a **Show Graphics** button <img src="../img/icons/applications-internet.png" alt="" class="inline-icon" height="18"> (it shows the graphics, as on the Control tab), a **Filter** box, a **Columns** button and an **SOL leaderboard** button. The table lists every boat of the race (not only the AIS boats) with a flag, an **AIS** tick and the fields of the Boat Data Table: Name, Polar, Posn, DBL, SOG, COG, TWS, TWA, TWD, VMG, VMC, Target, DTT, DTG, LAT and LON.
+
+- Click a column heading to sort by it.
+- **Filter** shows only the boats whose name contains the text you type, in upper or lower case, as you type.
+- **Columns** chooses the columns shown. The choice is not kept when AGL is closed.
+- The **AIS** tick adds a boat to the AIS list or takes it off. Your own boat is always an AIS boat and its tick cannot be changed. It is the same list as on the AIS form (see [5.3.4 The AIS Form](0500-using-agl.md#534-the-ais-form)). The list is kept in the race's ini file and is applied when AGL starts.
+- **SOL leaderboard** opens the race's leaderboard page on the SailOnline website (on the beta server, beta.sailonline.org, for a beta race). If the browser cannot be opened, AGL shows the address.
+- Double-click a boat row (not the AIS tick), or right-click and choose **Centre**, to put that boat in the middle of the graphics and pin its tooltip. If the graphics are not open they are opened first. A boat that is not shown is turned on first: AIS boats are switched on, and **Show other boats** too if it is not an AIS boat.
+- Hovering on a flag will show the country as a tooltip.

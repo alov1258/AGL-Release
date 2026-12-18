@@ -10,6 +10,8 @@ Una volta completata l'inizializzazione, i pulsanti della scheda Controllo DC di
 
 Le funzionalità di questa scheda sono descritte di seguito.
 
+**Pulsanti che attendono i dati.** Un pulsante che ha bisogno del meteo o dei dati della barca resta grigio finché non sono caricati. **Open DC table** <img src="../img/icons/dc-data-table.png" alt="" class="inline-icon" height="18"> attende solo il meteo (non i DC). **DC Edit** <img src="../img/icons/dc-edit-table.png" alt="" class="inline-icon" height="18"> e i due pulsanti dei filtri dei waypoint (<img src="../img/icons/filter.png" alt="" class="inline-icon" height="18"> e <img src="../img/icons/document-save-5.png" alt="" class="inline-icon" height="18">) attendono il meteo e la barca, come i pulsanti di controllo. La toolbar della grafica segue la stessa regola per i suoi pulsanti di comando (i controlli, BBQ, Imposta waypoint, percorsi, DC Edit, Imposta partenza, i pulsanti dei file di waypoint e di polare e i filtri), e tornano grigi mentre si carica una nuova polare. I pulsanti di vista, zoom, AIS, grib e informazioni si attivano nello stesso momento la prima volta e poi restano attivi. La scheda **Classifica** non può essere scelta finché non è arrivato il primo elenco completo delle barche, e la scheda **Chat** non finché non è arrivato dal server l'elenco delle stanze di chat.
+
 ### 5.1.1 Menu di Modifica Contestuali
 
 Sono disponibili due menu utilizzabili per copiare e incollare. Il primo è il menu **Modifica** che mostra questo menu.
@@ -66,9 +68,9 @@ Verrà visualizzato un popup di conferma. Yes eliminerà, No annullerà.
 
 ### 5.1.5 Pulsante Snapshot<img src="../img/icons/camera-photo_go.png" alt="" class="inline-icon" height="24">
 
-Utilizzato a scopo di debug. Scrive una copia della finestra di feedback in un file ed è necessario per segnalare eventuali comportamenti anomali.
+Utilizzato a scopo di debug, e necessario per segnalare eventuali comportamenti anomali. Scrive il testo del Feedback, e gli stessi file di **Aiuto > Invia i log...** (i log della regata, i log dell'hub e i file di stato e informazioni, senza chiavi, token e password), in un unico file zip nella cartella della regata. Non si apre alcuna email e non compare alcuna finestra di cartella. Il Feedback segnala quando lo zip è stato scritto. La scheda Logger ha un pulsante snapshot proprio, che scrive un file di testo.
 
-Il nome del file di snapshot sarà simile a *snapshot_935_2016_05_25_0_28.txt*, composto come “snapshot\_\<Race_ID\>\_\<YYYY_MM_DD_HH_MM\>.txt”.
+Lo zip si chiama *feedback\_&lt;Race_ID&gt;\_&lt;data&gt;.zip*, per esempio *feedback_935_2026_12_11_14_52.zip*.
 
 ### 5.1.6 Pulsante Display Graphics<img src="../img/icons/applications-internet.png" alt="" class="inline-icon" height="24">
 
@@ -147,6 +149,12 @@ Quando un DC viene raggiunto, viene indicato per esteso. 07/14 01:29:52/-165.0/9
 **Mostra la posizione della barca:** Utilizzato quando la barca si trova molto lontana dai DC di interesse. Non verrà tracciata né considerata nella produzione della rotta.
 
 **Nota:** Se la barca ha attualmente TWA 0, significa che non si sta muovendo. L'unica azione possibile è far avanzare l'orologio fino all'orario del primo DC, presupponendo che la barca inizi a muoversi su quella rotta in quel momento. Il punto di partenza sarà quindi la posizione attuale della barca, e l'orario sarà quello del primo DC.
+
+### 5.1.11 Quando SailOnline Non Risponde
+
+Mentre il server di SailOnline non risponde (timeout, nessuna connessione, errori del server), l'area Feedback non mostra una riga per ogni tentativo. Mostra una sola riga, **Il server non risponde, 45s trascorsi**, aggiornata ogni secondo. Se viene scritta un'altra riga, il conteggio prosegue in una nuova riga sotto di essa. Quando il server risponde mostra **Il server funziona di nuovo dopo 130s**. Le tracce vengono richieste solo ogni pochi minuti, quindi non fanno partire né mantengono il conteggio. La cornice di tutte le finestre diventa magenta mentre il server non risponde.
+
+Il Logger ha una riga quando ogni tipo di richiesta fallisce per la prima volta (posizione della barca, stanze di chat, elenco delle barche, tracce, elenco delle regate, messaggi della regata, elenco dei DC, impostazione dei DC, eliminazione dei DC e download di file) e una quando quel tipo funziona di nuovo. Un DC che non è stato possibile impostare viene ritentato finché non è inviato. Dopo un'eliminazione fallita, e ogni volta che l'elenco dei DC viene riletto dopo un'eliminazione, AGL controlla l'elenco: un DC eliminato che è ancora sul server viene eliminato di nuovo finché non è sparito, e il Feedback lo segnala.
 
 ## 5.2 Verifica del Percorso
 
@@ -290,6 +298,10 @@ Un clic con **Shift + sinistro** del mouse copia le coordinate correnti del mous
 
 Un semplice clic sinistro non copia più le coordinate.
 
+#### 5.3.1.3 La Finestra della Grafica
+
+La finestra della grafica si apre con le dimensioni e nel punto in cui era l'ultima volta, sullo schermo in cui si trovava, e ingrandita se lo era. Ogni cartella di regata conserva i propri valori. Se meno della metà di quel punto si trova su uno schermo collegato, per esempio perché uno schermo è stato scollegato, si apre nel punto predefinito. Non c'è nulla da impostare.
+
 ### 5.3.2 Opzioni di vista
 
 Il pulsante <img src="../img/icons/view-options-eye-blue-48.png" alt="" class="inline-icon" height="18"> nella barra degli strumenti della grafica apre il modulo View Options. Resta aperto mentre lavori, così puoi attivare e disattivare le cose e vedere la grafica cambiare. **Chiudi** lo chiude.
@@ -301,18 +313,18 @@ Il pulsante <img src="../img/icons/view-options-eye-blue-48.png" alt="" class="i
 Ogni casella attiva o disattiva una cosa nella grafica.
 
 - **Predittore** mostra la linea del predictor.
-- **Barche AIS** mostra le barche dell'elenco AIS.
-- **Tracce AIS** mostra le tracce delle barche AIS.
-- **Mostra i nomi delle altre barche** mostra i nomi delle barche che non sono nell'elenco AIS. Le barche dell'elenco AIS mostrano sempre il loro nome.
+- **Mostra il meteo** disattiva e riattiva insieme tutti gli strati meteo: le barbe del vento, i numeri della velocità del vento, le isotache e le isobare (con i loro numeri e i segni H e L). All'inizio è spuntata e viene conservata per la regata. Le spunte dei singoli strati non cambiano, quindi spuntare di nuovo **Mostra il meteo** riporta solo ciò che si vedeva prima. Finché non è spuntata, le spunte degli strati e **Spaziatura isobare** sono grigie. Il pulsante Mostra / Nascondi il meteo nella toolbar della grafica è la stessa impostazione.
+- **Fronti meteo** (solo membri) mostra i fronti meteo stimati (vedi [5.3.6 Fronti Meteo Stimati](0500-using-agl.md#536-fronti-meteo-stimati)). È grigia finché **Mostra il meteo** non è spuntata, o finché **Includi la pressione (PRMSL)** o **Fronti meteo** non sono spuntate nella scheda Parametri (vedi [3.9 Meteo (GRIB)](0300-configuration.md#39-meteo-grib)).
+- **Barra a cursore del grib** mostra o nasconde la barra a cursore del grib (vedi [5.3.5 La Barra a Cursore del Grib](0500-using-agl.md#535-la-barra-a-cursore-del-grib)). Nasconderla riporta il meteo a adesso. Viene conservata per la regata.
 - **Barbe del vento** mostra le barbule del vento.
 - **Velocità del vento** mostra i numeri della velocità del vento.
 - **Isotache** mostra le linee di uguale velocità del vento.
-- **Isobare** mostra le linee di uguale pressione. **Spaziatura isobare (hPa)** imposta la pressione tra le linee, da 1 a 50.
+- **Isobare** mostra le linee di uguale pressione, con i loro numeri e i segni H e L. **Spaziatura isobare (hPa)** imposta la pressione tra le linee, da 1 a 50.
 - **Traccia DC della regata** mostra i DC scattati in questa regata (vedi [5.3.3.3 Traccia DC della Regata](0500-using-agl.md#5333-traccia-dc-della-regata)).
 - **Etichette** mostra le etichette dei DC, impostate in [5.3.2.3 Etichette dei DC](0500-using-agl.md#5323-etichette-dei-dc).
 - **Riempi i poligoni della terra** riempie le forme della terraferma.
 
-La visualizzazione seguente mostra le barche AIS e le loro tracce, e la linea di previsione. Il numero sotto ciascuna barca AIS è la sua posizione attuale. I quattro numeri sotto la tua barca sono posizione, TWA, SOG e performance loss.
+La visualizzazione seguente mostra le barche AIS e le loro tracce (impostate nel modulo AIS), e la linea di previsione. Il numero sotto ciascuna barca AIS è la sua posizione attuale. I quattro numeri sotto la tua barca sono posizione, TWA, SOG e performance loss.
 
 <img src="../img/manual/image120.png" alt="" width="601">
 
@@ -322,7 +334,7 @@ Inoltre, se la tua barca è nell'elenco AIS, verrà mostrata in nero nella posiz
 
 **Dimensione e spaziatura delle barbe del vento:** il riquadro **Barbe del vento** imposta la grandezza delle barbe (**Dimensione barbe (px)**, da 10 a 300 pixel) e la loro distanza (**Spaziatura barbe (px)**, da 20 a 1000 pixel). I pulsanti **-** e **+** rendono il valore 1,1 volte più piccolo o più grande a ogni clic, oppure puoi scrivere un valore. La grafica cambia subito e i valori vengono salvati. Si trovano anche nella scheda Parametri (vedi [3.10 Grafica](0300-configuration.md#310-grafica)).
 
-**Altre barche:** una barca che ha finito la regata è disegnata come un piccolo punto grigio nella sua ultima posizione, senza nome. Le barche con nome (l'elenco AIS, o **Mostra i nomi delle altre barche**) mostrano la loro classifica tra parentesi sotto il nome. Tieni il mouse su una barca qualsiasi per vederne i dettagli: la sua traccia viene disegnata come una linea del colore del suo nome finché il mouse non si sposta.
+**Altre barche:** una barca che ha finito la regata è disegnata come un piccolo punto grigio nella sua ultima posizione, senza nome. Le barche con nome (l'elenco AIS, o **Mostra i nomi delle altre barche** nel modulo AIS) mostrano la loro classifica tra parentesi sotto il nome. Tieni il mouse su una barca qualsiasi per vederne i dettagli: la sua traccia viene disegnata come una linea del colore del suo nome finché il mouse non si sposta.
 
 #### 5.3.2.2 Carattere della grafica
 
@@ -347,13 +359,15 @@ Ogni volta che controlli, modifichi o imposti i DC, AGL disegna il risultato nel
 
 <img src="../img/screens/gfx.traces.png" alt="" width="450">
 
-- La prima riga in grassetto è la traccia **attuale**, l'ultima cosa fatta. Ha una casella **Mostra** come le altre. Viene spuntata di nuovo a ogni nuova traccia attuale, così non resta mai nascosta per errore. Toglila per guardare più da vicino una traccia precedente.
+- La prima riga in grassetto è la traccia **attuale**, l'ultima cosa fatta. Ha una casella **Mostra** come le altre. Viene spuntata di nuovo a ogni nuova traccia attuale, così non resta mai nascosta per errore. Toglila per guardare più da vicino una traccia precedente. Toglierla nasconde anche i punti e le etichette (il nome o il numero del DC, e il comando) che le appartengono, e rimetterla li riporta.
 - Le altre righe sono tracce precedenti. Spunta **Mostra** per confrontarle con quella attuale. **Evento** dice cosa è stato fatto, e **Ora (UTC)** quando. **Imposta** è l'ora di un Set. **Colore** è il colore della traccia.
 - **Testo** mostra le etichette sulla traccia. Quando è spuntato le etichette mostrano i campi scelti in [5.3.2.3 Etichette dei DC](0500-using-agl.md#5323-etichette-dei-dc), e quando non lo è mostrano solo gli orari.
 - Ogni traccia conserva i puntini rossi BBQ trovati per essa. Quando sono mostrate più tracce, ognuna ha i suoi puntini, e una traccia non mostrata non ha puntini. La traccia attuale mostra i puntini dell'ultimo controllo BBQ. I Set riletti dal database non hanno puntini.
 - **Mostra le tracce selezionate insieme a quella attuale** attiva e disattiva le tracce confrontate. Non influisce sulla traccia attuale.
 - **Reimposta** rimuove tutte le tracce tranne quella attuale e i Set. **Svuota** rimuove le tracce con **Mostra** spuntato. La traccia attuale resta sempre. Fai clic su una riga per selezionarla (viene evidenziata, una riga alla volta, e resta selezionata quando l'elenco si aggiorna).
-- **Esporta GPX...** salva la traccia selezionata come file GPX nella cartella della regata, con lo stesso formato dell'esportazione dei Set salvati: un percorso, con il numero del DC come nome di ogni punto. Vengono scritti solo i DC. Il file si chiama "Trace &lt;regata&gt; &lt;evento&gt; &lt;ora&gt;.gpx".
+- **Esporta GPX...** salva la traccia selezionata come file GPX nella cartella della regata, con il nome "Trace &lt;regata&gt; &lt;evento&gt; &lt;ora&gt;.gpx". Si può esportare qualsiasi traccia dell'elenco. Una traccia con DC viene scritta come un percorso, con il numero del DC come nome di ogni punto, e solo i DC. Una traccia senza DC (waypoint, waypoint VMG e simili) viene scritta come un percorso con ogni punto della sua linea: un punto mantiene il nome del suo waypoint se lo ha, altrimenti viene numerato, e l'ora e i valori della barca (TWA, TWS, COG, SOG e PL) sono inclusi dove la traccia li ha. Una traccia senza nulla da scrivere lo dice.
+
+Le spunte **Mostra** di questo modulo cambiano solo le tracce. Il percorso attivo, e i percorsi con **Mostra** spuntato nel modulo Percorsi e Waypoint, restano sulla carta, e un percorso in modifica viene disegnato sopra le tracce. Un percorso che non è né attivo né con **Mostra** spuntato si vede solo come traccia.
 
 Una traccia viene creata solo per ciò che fai: Send, una modifica (Sposta, Cambia segno, Condiziona, Elimina, Inserisci, o una modifica nell'Editor DC), Annulla o Ripeti, un Check o un controllo BBQ, e un Set. Un controllo che AGL fa da solo viene mostrato solo finché è l'ultima cosa fatta, e scompare appena crei una traccia vera. Un Set che AGL fa da solo (Condiziona i DC dopo il nuovo meteo, o Set Anyway) è etichettato **Set AGL**; un Set che fai tu è etichettato **Set**.
 
@@ -386,7 +400,62 @@ Un DC che scatta mentre un Set viene inviato (un Set può richiedere minuti) vie
 
 #### 5.3.3.4 Tracce delle Barche
 
-Le tracce delle barche AIS e della tua barca sono conservate per tutta la regata, in `db/traces_<id regata>.db` nella cartella della regata. Il server taglia la parte vecchia delle tracce lunghe, ma AGL conserva ciò che ha avuto e aggiunge quello che il server invia a ogni caricamento delle tracce. Viene disegnata l'intera traccia, anche dopo che AGL è stato chiuso e riavviato. Un tratto senza punti, perché AGL era spento e il server lo aveva già tagliato, viene disegnato come un vuoto e riempito quando arrivano le tracce del server. Il registro serve solo per la visualizzazione. Può essere eliminato dopo la regata.
+Le tracce delle barche AIS e della tua barca sono conservate per tutta la regata, in `db/traces_<id regata>.db` nella cartella della regata. Il server taglia la parte vecchia delle tracce lunghe, ma AGL conserva ciò che ha avuto e aggiunge quello che il server invia a ogni caricamento delle tracce. Viene disegnata l'intera traccia, anche dopo che AGL è stato chiuso e riavviato. Un tratto senza punti, perché AGL era spento e il server lo aveva già tagliato, viene disegnato come un vuoto e riempito quando arrivano le tracce del server. Al haulback (l'ora prima della partenza, quando il server invia tracce pulite) AGL cancella le tracce che aveva conservato, così le tracce si costruiscono dalla linea di partenza e non viene mostrato nulla di precedente alla partenza. Il registro serve solo per la visualizzazione. Può essere eliminato dopo la regata.
+
+### 5.3.4 Il Modulo AIS
+
+Le barche AIS sono le barche che AGL disegna con un nome e una traccia, e che invia nel flusso NMEA. Due pulsanti della toolbar della grafica, dopo il pulsante **Tracce**, se ne occupano. Il pulsante delle barche AIS <img src="../img/icons/ais16.png" alt="" class="inline-icon" height="18"> (mostra <img src="../img/icons/ais-off.png" alt="" class="inline-icon" height="18"> mentre le barche AIS sono disattivate) attiva e disattiva le barche AIS (disattivarle disattiva anche le loro tracce). Il pulsante del modulo AIS <img src="../img/icons/ais-config.png" alt="" class="inline-icon" height="18"> apre il modulo AIS, che non è modale e conserva la sua posizione e dimensione per ogni regata.
+
+<img src="../img/screens/gfx.ais-form.png" alt="" width="350">
+
+Il riquadro **Mostra** contiene:
+
+- **Barche AIS** mostra le barche dell'elenco AIS.
+- **Tracce AIS** mostra le tracce delle barche AIS.
+- **Mostra i nomi delle altre barche** mostra i nomi delle barche che non sono nell'elenco AIS. Le barche dell'elenco AIS mostrano sempre il loro nome.
+- **Mostra le altre barche** è spuntata all'inizio. Senza spunta vengono disegnate solo le barche AIS e la tua barca; con la spunta viene disegnata ogni barca.
+
+Il riquadro **Barche** elenca le barche della regata con **Posn**, **Name** e una casella **AIS**. La casella **Filtro** mostra, mentre scrivi, solo le barche il cui nome contiene il testo digitato, in maiuscole o minuscole. Spuntare una barca la aggiunge all'elenco AIS e togliere la spunta la toglie. La tua barca è sempre spuntata. I nomi AIS sono in grassetto. La spunta è lo stesso elenco della scheda Classifica (vedi [5.7 La Scheda Classifica](0500-using-agl.md#57-la-scheda-classifica)), quindi una modifica in uno si vede nell'altro.
+
+Fai doppio clic su una riga di barca (non sulla casella AIS), oppure fai clic destro e scegli **Centra**, per spostare la grafica in modo che la barca sia al centro. Lo zoom resta invariato. Sulla tua barca centra sulla tua barca.
+
+### 5.3.5 La Barra a Cursore del Grib
+
+La barra a cursore del grib è una seconda toolbar sotto la toolbar della grafica. Può essere staccata, come la toolbar. Mostra il meteo, e una barca su ogni traccia, all'ora che scegli. Tutte le ore sono UTC. All'inizio è mostrata. Togli la spunta a **Barra a cursore del grib** in [5.3.2 Opzioni di vista](0500-using-agl.md#532-opzioni-di-vista) per nasconderla; il meteo torna allora a adesso. L'impostazione viene conservata per la regata.
+
+<img src="../img/screens/gfx.grib-time-bar.png" alt="" width="900">
+
+- Il **cursore** ha un segno rosso per ogni frame del grib, un segno per ogni giorno e un segno blu per adesso. Fai clic o trascina per scegliere l'ora. L'indicazione accanto dice fino a quando arriva il meteo, quando è stato emesso, l'ora scelta e le ore da adesso.
+- **Frame** elenca gli orari dei frame. Sceglierne uno porta a quell'ora.
+- **Riproduci / pausa** fa avanzare l'ora, di un passo di **Usa ... passi** (da 10 minuti a 24 ore) ogni secondo. Barche, cursore e meteo vengono ridisegnati a metà della frequenza dei fotogrammi della grafica, quindi un computer lento si muove a salti più grandi alla stessa velocità. La riproduzione si ferma da sola quando la barca raggiunge la fine dell'ultima traccia su cui viaggia, e la barca resta alla fine; non si ferma se è stata avviata oltre quella fine.
+- I pulsanti **|◀**, **◀◀**, **▶▶** e **▶|** tornano a adesso (il meteo segue di nuovo l'orologio), indietro di un passo, avanti di un passo e alla fine del meteo.
+- **Intervallo** limita il cursore a 1, 3, 7 o 14 giorni, oppure a **Tutti**.
+- **Segui la barca** sposta la carta in modo che la barca resti nello stesso punto dello schermo mentre si sceglie un'ora. Una barca che è sullo schermo quando spunti la casella viene tenuta dov'è, e una che è fuori dallo schermo viene portata al centro. Se trascini o zoomi la carta, la barca viene tenuta nel suo nuovo punto. Segue la traccia corrente. Prima che la traccia inizi o dopo che finisce la carta resta ferma. La casella è grigia quando nessuna traccia mostrata ha degli orari. Tornare a adesso con **Segui la barca** spuntata sposta anche la carta in modo che la barca reale sia nel punto in cui era tenuta la barca seguita.
+- **Mostra i valori** scrive quattro righe sotto ogni barca: la data (UTC), il TWA in gradi (negativo è sinistra), e SOG e TWS in nodi. Sono i valori del tratto di traccia su cui si trova la barca, e un segno meno significa che la traccia non ha valore lì.
+
+<img src="../img/screens/gfx.grib-slider-boat.png" alt="" width="900">
+
+Una barca viene posta su ogni traccia mostrata all'ora scelta. Non ce n'è nessuna su una traccia che non copre quell'ora. Il meteo viene disegnato all'ora scelta. Mentre la barra riproduce, o il cursore viene trascinato, le isobare e le isotache vengono disegnate un po' più grossolane in modo da tenere il passo quando si è zoomati fuori, e il meteo viene disegnato senza rallentare il resto della finestra. Vengono ridisegnate per intero quando ti fermi. Le icone della toolbar di qtVlm non vengono aggiornate mentre la barra riproduce e si aggiornano entro un paio di secondi dalla pausa.
+
+Il passo, l'intervallo, **Segui la barca** e **Mostra i valori** vengono conservati tra le sessioni. L'ora no: la barra parte da adesso. **Imposta data grib** nel menu del tasto destro sposta il meteo allo stesso modo.
+
+### 5.3.6 Fronti Meteo Stimati
+
+I membri vedono nella grafica i fronti meteo stimati, con il meteo dell'ora del grib (la barra a cursore del grib e **Imposta data grib** li spostano). Un **fronte freddo** è una linea blu con triangoli blu sul lato verso cui si muove (l'aria calda), un **fronte caldo** è una linea rossa con semicerchi rossi sul lato verso cui si muove (l'aria fredda), e un **fronte stazionario** è una linea viola con triangoli e semicerchi alternati. I fronti occlusi non vengono mostrati.
+
+<img src="../img/screens/gfx.fronts.png" alt="" width="900">
+
+I fronti sono stime. AGL non li legge da una carta di previsione. Li calcola da due campi NOAA che scarica per ogni frame: la temperatura dell'aria a 850 hPa (circa 1.500 m di quota, sopra lo strato di attrito e l'oscillazione giorno-notte della superficie) e il vento a 10 m.
+
+1. La temperatura viene levigata (su circa 100 km) in modo che i piccoli dettagli non creino fronti.
+2. Un fronte è dove la temperatura cambia più rapidamente sulla carta. AGL trova la linea lungo la quale la variazione di temperatura è più ripida e tiene solo le parti in cui la variazione è di almeno circa 1,7 gradi su 100 km.
+3. I pezzi corti (sotto circa 600 km) vengono scartati.
+4. Ogni pezzo prende il nome dal vento a 10 m che lo attraversa. Un vento che soffia attraverso la linea dal lato freddo al lato caldo significa che l'aria fredda avanza, un fronte freddo. Un vento che soffia nell'altro senso significa un fronte caldo. Dove il vento attraverso la linea è debole il fronte è stazionario.
+5. I fronti vengono calcolati per l'ora mostrata. AGL fonde la temperatura dei due frame meteo ai lati di quell'ora (a passi di 30 minuti) e usa il vento di quell'ora, quindi i fronti si muovono in modo fluido mentre la barra a cursore del grib riproduce. Vengono calcolati in background, quindi i vecchi fronti restano sulla carta per un momento finché non sono pronti i nuovi. Dove il meteo passa da una griglia a un'altra (da 0,25 gradi a 1 grado, e i frame CFS), o i frame distano più di 12 ore, viene usato il frame più vicino, quindi i fronti possono fare un salto in quei punti.
+
+I fronti occlusi e le saccature non vengono trovati, un fronte debole può sfuggire, e possono comparire fronti sulla terraferma e ai tropici che un meteorologo non disegnerebbe.
+
+**Fronti meteo** è spuntata in due posti: nella scheda Parametri (vedi [3.9 Meteo (GRIB)](0300-configuration.md#39-meteo-grib)), che decide se la temperatura viene scaricata del tutto, e in Opzioni di vista, che mostra o nasconde i fronti. I fronti richiedono **Includi la pressione (PRMSL)** spuntata. La temperatura è una piccola richiesta separata a NOAA accanto a quella del vento. Viene conservata in un file proprio per ogni ciclo nella cartella dei grib NOAA (il nome del file NOAA con NOAA cambiato in FRT, per esempio GFS_FRT_..._0p25.grb2) e riletta da lì dopo un riavvio, quindi vengono scaricati solo i frame mancanti. I file conservati più vecchi di 3 giorni vengono eliminati.
 
 ## 5.4 Comandi Specifici della Grafica OpenGL
 
@@ -434,11 +503,17 @@ Il pulsante <img src="../img/icons/kgpg_edit.png" alt="" class="inline-icon" hei
 
 Il pulsante <img src="../img/icons/filter.png" alt="" class="inline-icon" height="18"> mostra il percorso attivo senza i waypoint ridondanti, utilizzando una tolleranza di filtro. Non modifica nulla. Il pulsante successivo <img src="../img/icons/document-save-5.png" alt="" class="inline-icon" height="18"> fa lo stesso e poi toglie i waypoint ridondanti dal percorso attivo.
 
-Il pulsante <img src="../img/icons/view-options-eye-blue-48.png" alt="" class="inline-icon" height="18"> apre il modulo Opzioni di vista, dove si impostano la linea del predittore, le barche e le tracce AIS, le barbe del vento, la traccia DC della regata, le etichette DC, il riempimento della terraferma e il carattere della grafica. Vedi [5.3.2 Opzioni di vista](0500-using-agl.md#532-opzioni-di-vista).
+Il pulsante <img src="../img/icons/view-options-eye-blue-48.png" alt="" class="inline-icon" height="18"> apre il modulo Opzioni di vista, dove si impostano la linea del predittore, gli strati meteo e i fronti, la barra a cursore del grib, le barbe del vento, la traccia DC della regata, le etichette DC, il riempimento della terraferma e il carattere della grafica. Vedi [5.3.2 Opzioni di vista](0500-using-agl.md#532-opzioni-di-vista).
+
+Il pulsante successivo, **Mostra il meteo** <img src="../img/icons/showGrib.png" alt="" class="inline-icon" height="18"> / **Nascondi il meteo** <img src="../img/icons/hideGrib.png" alt="" class="inline-icon" height="18">, disattiva e riattiva tutti gli strati meteo, come la casella **Mostra il meteo** di Opzioni di vista (le due restano allineate). La sua icona mostra cosa fa un clic: una carta barrata mentre il meteo è mostrato (Nascondi il meteo), una carta semplice mentre è nascosto (Mostra il meteo).
 
 I pulsanti <img src="../img/icons/zoom-plus.png" alt="" class="inline-icon" height="18"> e <img src="../img/icons/zoom-minus.png" alt="" class="inline-icon" height="18"> ingrandiscono e riducono attorno al centro della vista della grafica, del **Passo dello zoom** impostato nella scheda Parametri. Il pulsante <img src="../img/icons/zoom-fit-best.png" alt="" class="inline-icon" height="18"> adatta la vista alla traccia dell'ultimo controllo e il pulsante <img src="../img/icons/zoom-reset.png" alt="" class="inline-icon" height="18"> la adatta all'area di regata (il riquadro rosa).
 
+Il pulsante <img src="../img/icons/trace-on-off.png" alt="" class="inline-icon" height="18"> a sinistra di **Tracce** toglie ogni spunta **Mostra** nel modulo Tracce, compresa la traccia attuale, e diventa grigio. Premuto di nuovo rimette le stesse spunte. Una nuova traccia creata mentre sono tolte viene mostrata come al solito. **Svuota** (e **W**) o un cambio di barca fanno dimenticare le spunte conservate.
+
 Il pulsante **Tracce** apre il modulo Tracce (vedi [5.3.3 Tracce](0500-using-agl.md#533-tracce)).
+
+Il pulsante delle barche AIS <img src="../img/icons/ais16.png" alt="" class="inline-icon" height="18"> e il pulsante del modulo AIS <img src="../img/icons/ais-config.png" alt="" class="inline-icon" height="18">, dopo il pulsante **Tracce**, sono descritti in [5.3.4 Il Modulo AIS](0500-using-agl.md#534-il-modulo-ais). La barra a cursore del grib ha una propria toolbar (vedi [5.3.5 La Barra a Cursore del Grib](0500-using-agl.md#535-la-barra-a-cursore-del-grib)).
 
 Il pulsante <img src="../img/icons/DCtrace.png" alt="" class="inline-icon" height="18"> attiva e disattiva la traccia DC grigia. Vedi [6.3.1 Come Funziona](0600-dc-data-table.md#631-come-funziona).
 
@@ -470,7 +545,7 @@ Un clic destro del mouse nella finestra grafica richiama un menu rapido di opzio
 
 *Il menu con DC attivi, Percorsi attivi e Nessuno attivo.*
 
-Alcune voci sono sempre mostrate: Steer, Vira, Abbatti, Max su, Max giù, Imposta data grib, VMG, Annulla, Ripeti, Centra barca, Adatta allo schermo, Info, Pulisci e Cancel. **Imposta DC attivo / Imposta WP attivo** e **Cambia CMD** sono mostrati solo quando sulla carta c'è una traccia DC. Senza traccia DC sulla carta il pulsante di modifica dei DC è in grigio.
+Alcune voci sono sempre mostrate: Steer, Vira, Abbatti, Max su, Max giù, Imposta data grib, VMG, Annulla, Ripeti, Centra barca, Adatta allo schermo, Info, Pulisci e Cancel. **Imposta DC attivo / Imposta WP attivo** e **Cambia CMD** sono mostrati solo quando sulla carta c'è una traccia DC. Senza traccia DC sulla carta il pulsante **DC Edit** <img src="../img/icons/dc-edit-table.png" alt="" class="inline-icon" height="18"> è in grigio.
 
 Le altre voci dipendono da ciò su cui lavori. Un trattino significa che la voce non è mostrata, e "in grigio" che è mostrata ma non si può scegliere.
 
@@ -485,7 +560,8 @@ Le altre voci dipendono da ciò su cui lavori. Un trattino significa che la voce
 | Inserisci      | ✓ (DC) | ✓ | in grigio |
 | Sposta         | ✓ (DC) | ✓ | in grigio |
 | Elimina        | ✓ (DC) | ✓ | in grigio |
-| WP On/Off, Condiziona, Condiziona tutti, maxVMG | ✓ | – | – |
+| Cambia segno, Condiziona, Condiziona tutti, maxVMG | ✓ | – | – |
+| WP On/Off | – | ✓ | in grigio |
 
 **Cambia CMD** si può scegliere quando i DC sono attivi o c'è un percorso attivo. Il percorso attivo mostra sempre i suoi waypoint.
 
@@ -517,7 +593,9 @@ Con i DC attivi, **Inserisci**, **Sposta** ed **Elimina** lavorano invece sui DC
 
 3.  Un DC dentro un blocco PL non si sposta da solo. Il DC di ingresso del blocco porta il numero del DC, e spostarlo sposta l'intero blocco. I DC PL e il DC di uscita sono etichettati PL e non si possono scegliere.
 
-**WP On/Off:** Mostrato con i DC attivi. Cambia il segno di un DC TWA. Segui le indicazioni in alto a destra
+**Cambia segno:** Mostrato con i DC attivi. Cambia il segno di un DC TWA. Segui le indicazioni in alto a destra
+
+**WP On/Off:** Mostrato con i percorsi attivi. Sceglilo, fai clic sul waypoint e fai di nuovo clic per confermare: il waypoint viene disattivato (segnato come passato, con un ! prima del nome) o riattivato.
 
 **Cambia CMD:** Solo DC. Passa da CC a TWA e viceversa e aggiorna di conseguenza il valore. Segui le indicazioni in alto a destra.
 
@@ -581,9 +659,9 @@ Il DC Checker è stato migliorato per includere il punto di pericolo, entro il q
 
 <img src="../img/manual/image153.png" alt="" width="597">
 
-### 5.4.6 Pulsante AIS<img src="../img/icons/ais16.png" alt="" class="inline-icon" height="24">
+### 5.4.6 Pulsanti AIS <img src="../img/icons/ais16.png" alt="" class="inline-icon" height="24">
 
-Apre l'AIS Boat Chooser. Seleziona le barche desiderate e fai clic su Add. Quindi fai clic su Apply per aggiornare l'elenco delle barche AIS. L'icona si trova sia nella scheda Parametri che nella scheda Controllo DC.
+Il pulsante delle barche AIS <img src="../img/icons/ais16.png" alt="" class="inline-icon" height="18"> e il pulsante del modulo AIS <img src="../img/icons/ais-config.png" alt="" class="inline-icon" height="18"> nella toolbar della grafica attivano e disattivano le barche AIS e aprono il modulo AIS (vedi [5.3.4 Il Modulo AIS](0500-using-agl.md#534-il-modulo-ais)). Il pulsante dell'elenco delle barche AIS e l'AIS Boat Chooser delle versioni precedenti non ci sono più. Scegli le barche AIS con la casella **AIS** nel modulo AIS o nella scheda Classifica (vedi [5.7 La Scheda Classifica](0500-using-agl.md#57-la-scheda-classifica)).
 
 ### 5.4.7 Pulsante Boat Data Table<img src="../img/icons/boat-data-table.png" alt="" class="inline-icon" height="24">
 
@@ -649,38 +727,43 @@ Un percorso alla volta è il **percorso attivo**. Le modifiche che fai nella gra
 
 ### 5.5.1 Il Modulo Percorsi e Waypoint
 
-Il menu **Percorsi** nella finestra di AGL e il pulsante **Percorsi** nella barra degli strumenti della grafica aprono lo stesso modulo. Resta aperto mentre lavori, ricorda posizione e dimensione per ogni regata e si aggiorna da solo dopo ogni modifica.
+Il menu **Percorsi** nella finestra di AGL e il pulsante **Percorsi** nella barra degli strumenti della grafica aprono lo stesso modulo. Resta aperto mentre lavori, ricorda posizione e dimensione per ogni regata e si aggiorna da solo dopo ogni modifica. La voce di menu **Percorsi** è grigia finché la regata non ha finito di avviarsi. Se non c'è la grafica (OpenGL è disattivato o non supportato) il modulo si apre comunque, ma **Modifica...** su un waypoint di un percorso è grigio.
 
 <img src="../img/screens/gui.routes.png" alt="" width="700">
 
-Il modulo elenca solo ciò che appartiene all'area di regata: i percorsi i cui waypoint sono tutti al suo interno, e i waypoint al suo interno. Sono elencati anche i segnali del percorso della regata, ma sono di sola lettura.
+Il modulo elenca solo ciò che appartiene all'area di regata: i percorsi i cui waypoint sono tutti al suo interno, e i waypoint al suo interno. Sono elencate anche le boe del tracciato della regata, ma sono di sola lettura.
 
 **Elenco dei percorsi**
 
 - **Attivo:** il percorso che usano i comandi. Si può spuntare un solo percorso.
 - **Mostra:** spuntalo per disegnare il percorso nella grafica. I waypoint partono nascosti; i waypoint di un percorso mostrato vengono comunque disegnati con il percorso. Il percorso attivo è disegnato in blu, e ogni altro percorso mostrato prende il colore libero successivo. La casella **Colore** lo mostra.
-- **Nome:** fai clic per rinominare il percorso. I nomi devono essere diversi tra loro e non possono contenere `!`.
+- **Nome:** fai clic per rinominare il percorso. I nomi dei percorsi devono essere diversi tra loro e non possono contenere `!`.
 - I waypoint che un percorso ha superato sono spuntati **Superato**, e i segmenti che portano a loro sono grigi. **Azzera superati** li deseleziona.
 
-**Elenco dei waypoint.** Seleziona un percorso per vederne i waypoint. Puoi cambiare il nome di un tuo waypoint, e i suoi Lat e Lon (solo dentro l'area di regata). **Nei percorsi** dice quanti percorsi usano un waypoint. Un waypoint di un percorso mostra il suo comando, ad esempio `WP10 (+P)`.
+**Elenco dei waypoint.** Seleziona un percorso per vederne i waypoint. La colonna **ID** dopo il nome è il numero che identifica il waypoint: i nomi dei waypoint non devono più essere diversi tra loro, quindi due waypoint possono avere lo stesso nome. Le etichette della grafica, i moduli di modifica e l'hub mostrano il nome vero. Puoi cambiare il nome di un tuo waypoint, e i suoi Lat e Lon (solo dentro l'area di regata). **Nei percorsi** dice quanti percorsi usano un waypoint. Un waypoint di un percorso mostra il suo comando, ad esempio `WP10 (+P)`.
 
 **Pulsanti:**
 
-- **Importa...** legge un file GPX in un percorso (si può importare anche un vecchio file .wpt). Se un nome è già in uso, AGL chiede cosa fare. Un percorso che attraversa il bordo dell'area di regata non viene importato, ma i suoi waypoint che sono all'interno vengono aggiunti come waypoint liberi.
+- **Importa...** legge un file GPX in un percorso (si può importare anche un vecchio file .wpt). Un waypoint con lo stesso nome nello stesso punto viene riutilizzato; altrimenti viene creato un nuovo waypoint con quel nome, quindi un nome già in uso è accettato e AGL non chiede nulla. Un percorso che attraversa il bordo dell'area di regata non viene importato, ma i suoi waypoint che sono all'interno vengono aggiunti come waypoint liberi.
 
   <img src="../img/screens/dlg.routes-an-imported-route-crosses-the-race-area.png" alt="" width="700">
 
 - **Esporta GPX...** salva il percorso selezionato come file GPX.
 - **Nuovo percorso...** chiede un nome, crea un percorso vuoto e lo rende il percorso attivo. Metti i waypoint al suo interno con **Inserisci**, **Nuovo** e **Aggiungi** nella grafica.
-- **Copia percorso...** crea una copia del percorso selezionato insieme a una copia di ciascuno dei suoi waypoint. Un modulo chiede il nome del percorso, un prefisso dei waypoint e un suffisso dei waypoint, che vengono aggiunti al nome di ogni nuovo waypoint. Ne serve uno dei due. Se un nuovo nome è già in uso, non viene copiato nulla e il modulo elenca i nomi.
+- **Copia percorso...** crea una copia del percorso selezionato insieme a una copia di ciascuno dei suoi waypoint. Ogni waypoint della copia è un nuovo waypoint e mantiene il suo nome, a meno che nel modulo non siano indicati un prefisso o un suffisso dei waypoint, che vengono allora aggiunti al nome. Un prefisso o un suffisso non è necessario. Se il nome del percorso non viene cambiato, il prefisso e il suffisso vengono aggiunti anche a quello, e un numero quando il nome è già in uso.
 
   <img src="../img/screens/gui.copy-route.png" alt="" width="501">
 
 - **Elimina percorso...** elimina i percorsi selezionati, dopo una domanda.
-- **Elimina waypoint** e **Copia waypoint...** lavorano sui waypoint selezionati.
+- **Elimina waypoint** elimina ogni waypoint selezionato, dopo una domanda che li elenca (fino a 15 nomi, poi un numero). I waypoint del tracciato nella selezione vengono saltati, e la domanda lo dice. Un waypoint che un percorso usa ancora non viene eliminato: un messaggio dopo gli altri elenca quei waypoint e il motivo.
+- **Copia waypoint...** lavora sui waypoint selezionati.
 - **Aggiorna** rilegge gli elenchi. Raramente serve.
 
 Quando apri una regata che ha percorsi degli anni precedenti, il modulo può spostarli in questa regata (**Sì**, **No**, **Sempre** o **Mai**).
+
+Il divisore tra la parte superiore (percorsi) e la parte inferiore (waypoint) di ogni scheda può essere trascinato. Nessuna delle due parti può diventare più piccola di circa tre righe, e la posizione viene conservata per la regata (la scheda Percorsi e la scheda Eliminati separatamente).
+
+Ogni selettore di file che AGL apre (importa un percorso, esporta GPX, il selettore della cartella della regata e gli altri) si apre con la dimensione che aveva quando è stato chiuso l'ultima volta. Trascinalo una volta più grande e resta più grande. Una sola dimensione è condivisa da tutti, ed è conservata in `hub.properties` come `chooserSize=larghezza,altezza`. Elimina quella riga per tornare al valore predefinito.
 
 #### 5.5.1.1 La Scheda Eliminati
 
@@ -690,15 +773,19 @@ Nulla di ciò che elimini va perso subito. La scheda **Eliminati** elenca i perc
 
 - Spunta **Seleziona** per i percorsi o i waypoint che vuoi. Per un percorso, **Waypoint** riporta anche i suoi waypoint eliminati.
 - **Ripristina** li rimette a posto.
-- **Elimina...** li elimina definitivamente, dopo aver chiesto. La domanda indica il numero esatto.
+- **Elimina...** li elimina definitivamente, dopo aver chiesto. La domanda indica il numero esatto. Quando i percorsi vengono eliminati senza la spunta **Waypoint**, dice anche quanti dei loro waypoint verranno scollegati e dovranno essere eliminati a mano (i waypoint che nessun altro percorso usa e che l'eliminazione non rimuove).
 - **Unisci duplicati** unisce le voci duplicate.
 - **Seleziona tutto** e **Deseleziona tutto** sono nel menu del tasto destro degli elenchi.
+
+La domanda quando alcuni waypoint resterebbero senza un percorso:
+
+<img src="../img/screens/dlg.routes-delete-for-good-waypoints-left-over-deleted-tab.png" alt="" width="450">
 
 #### 5.5.1.2 Modifica dei Waypoint di un Percorso
 
 Sotto la tabella dei **Waypoint del percorso** (seleziona un percorso per vederla) ci sono cinque pulsanti. Le stesse voci sono nel menu del tasto destro della tabella.
 
-- **Modifica...** apre l'Editor dei waypoint per il waypoint selezionato. Un doppio clic su una riga fa lo stesso. Puoi cambiare il nome e la posizione di un tuo waypoint (un waypoint del tracciato mostra solo il controllo e l'ora di inizio), e il controllo e l'ora di inizio. **OK** applica la modifica e **Annulla** la scarta.
+- **Modifica...** apre l'Editor dei waypoint per il waypoint selezionato. Un doppio clic su una riga fa lo stesso. Puoi cambiare il nome e la posizione di un tuo waypoint, e il controllo e l'ora di inizio. Un waypoint del tracciato mostra il suo nome e la sua posizione, di sola lettura, e il suo controllo e l'ora di inizio. **OK** applica la modifica e **Annulla** la scarta.
 - **Aggiungi** mette nel percorso i waypoint che hai selezionato nell'elenco **Waypoint nell'area di regata**, dopo la riga selezionata (in fondo se nessuna riga è selezionata). Ognuno è una riga a sé, senza controllo, e lo stesso waypoint può essere aggiunto più volte.
 - **Rimuovi** toglie dal percorso le righe selezionate, dopo una domanda. I waypoint restano nell'area di regata.
 - **Su** e **Giù** spostano di un posto le righe selezionate, anche più insieme.
@@ -706,6 +793,10 @@ Sotto la tabella dei **Waypoint del percorso** (seleziona un percorso per vederl
 Ogni modifica viene salvata subito. La spunta **Superato** resta con la sua riga quando viene spostata.
 
 Il nome e la posizione appartengono al waypoint, quindi rinominarlo o spostarlo cambia il waypoint in ogni percorso che lo usa. Il controllo e l'ora di inizio appartengono solo a questa riga di questo percorso.
+
+#### 5.5.1.3 Il Percorso del Tracciato
+
+Quando una regata parte, AGL crea un percorso chiamato Course_&lt;id regata&gt; dalle boe del tracciato. Dove una boa a terra deve essere doppiata, il waypoint riceve anche il lato da lasciare (un controllo CP&lt;~ per sinistra o CP&gt;~ per dritta). Le boe che passi sono segnate **Superato**. Dove la partenza e l'arrivo sono lo stesso waypoint, passare la partenza segna come passata solo la partenza, e l'arrivo viene passato all'arrivo. La boa di partenza risulta passata solo quando la barca stessa è partita, e dopo una nuova iscrizione ogni boa del percorso del tracciato risulta di nuovo non passata. Un percorso del tracciato già esistente mantiene i suoi controlli finché non viene eliminato e creato di nuovo.
 
 ### 5.5.2 Il Percorso Attivo
 
@@ -717,7 +808,7 @@ Ci sono tre modi per scegliere il percorso attivo:
 
 Il vecchio percorso attivo resta mostrato quando ne diventa attivo un altro, così puoi passare rapidamente da un percorso all'altro con **Imposta attivo**. Nascondi un percorso con la sua casella **Mostra**, oppure toglilo con **Pulisci** (Pulisci non nasconde mai il percorso attivo). Un **Imposta attivo** svuota anche l'elenco di annullamento, perché Annulla appartiene al percorso che si stava modificando.
 
-Il percorso attivo è quello usato da **Verify Course**, dall'esecuzione dei waypoint e da **Timed Race**. La casella del percorso che quei comandi leggono segue da sola il percorso attivo, quindi non c'è nulla da scegliere in una casella.
+Il percorso attivo è il percorso su cui lavorano **Verify Course** <img src="../img/icons/waypoint-icon-ok-v.png" alt="" class="inline-icon" height="18"> e **Waypoint To DC** <img src="../img/icons/convert-vmg-waypoint-to-dc.png" alt="" class="inline-icon" height="18">. La casella del percorso che quei comandi leggono segue da sola il percorso attivo, quindi non c'è nulla da scegliere in una casella.
 
 <img src="../img/screens/gfx.two-routes.png" alt="" width="600">
 
@@ -839,7 +930,7 @@ Dopo aver verificato che i waypoint producano il risultato desiderato, si può u
 
 ### 5.5.7 Waypoint e Percorsi nell'Hub
 
-L'hub ha una finestra **Percorsi > Waypoint e percorsi...** che mostra i percorsi e i waypoint di ogni regata, con una colonna **Regata** e senza filtro per l'area di regata. Usala per ripulire i percorsi e i waypoint delle vecchie regate. In questa finestra non c'è l'importazione.
+L'hub ha una finestra **Percorsi > Waypoint e percorsi...** che mostra i percorsi e i waypoint di ogni regata, con una colonna **Regata**, una colonna **ID** dopo ogni nome di waypoint e senza filtro per l'area di regata. Usala per ripulire i percorsi e i waypoint delle vecchie regate. In questa finestra non c'è l'importazione.
 
 <img src="../img/screens/hub.hub-waypoints-routes.png" alt="" width="700">
 
@@ -931,3 +1022,19 @@ Purché il formato del file soddisfi questi requisiti, il caricatore dovrebbe fu
 #### 5.6.2.1 Formato Data
 
 La scheda **Parametri** ha un campo denominato DC Import Date Format. Utilizzato per specificare il formato data del file di importazione dei DC. Nell'esportazione della rotta csv da qtVlm, questi saranno tipicamente dd/MM/yyyy HH:mm oppure MM/dd/yyyy HH:mm. Altri formati possono essere definiti come indicato in [SimpleDateFormat (Java SE 25 & JDK 25) (oracle.com)](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/text/SimpleDateFormat.html).
+
+## 5.7 La Scheda Classifica
+
+La scheda **Classifica** si trova prima della scheda **Chat**. Non può essere scelta finché non è arrivato dal server il primo elenco completo delle barche.
+
+<img src="../img/screens/main.leaderboard.png" alt="" width="900">
+
+La toolbar ha un pulsante **Show Graphics** <img src="../img/icons/applications-internet.png" alt="" class="inline-icon" height="18"> (mostra la grafica, come nella scheda Controllo), una casella **Filtro**, un pulsante **Colonne** e un pulsante **Classifica SOL**. La tabella elenca ogni barca della regata (non solo le barche AIS) con una bandiera, una casella **AIS** e i campi della Boat Data Table: Name, Polar, Posn, DBL, SOG, COG, TWS, TWA, TWD, VMG, VMC, Target, DTT, DTG, LAT e LON.
+
+- Fai clic sull'intestazione di una colonna per ordinare in base ad essa.
+- **Filtro** mostra, mentre scrivi, solo le barche il cui nome contiene il testo digitato, in maiuscole o minuscole.
+- **Colonne** sceglie le colonne mostrate. La scelta non viene conservata quando AGL viene chiuso.
+- La casella **AIS** aggiunge una barca all'elenco AIS o la toglie. La tua barca è sempre una barca AIS e la sua casella non si può cambiare. È lo stesso elenco del modulo AIS (vedi [5.3.4 Il Modulo AIS](0500-using-agl.md#534-il-modulo-ais)). L'elenco viene conservato nel file ini della regata e applicato all'avvio di AGL.
+- **Classifica SOL** apre la pagina della classifica della regata sul sito web di SailOnline (sul server beta, beta.sailonline.org, per una regata beta). Se non è possibile aprire il browser, AGL mostra l'indirizzo.
+- Fai doppio clic su una riga di barca (non sulla casella AIS), oppure fai clic destro e scegli **Centra**, per mettere quella barca al centro della grafica e fissare il suo tooltip. Se la grafica non è aperta viene aperta prima. Una barca che non è mostrata viene prima attivata: le barche AIS vengono attivate, e anche **Mostra le altre barche** se non è una barca AIS.
+- Passando il mouse su una bandiera il paese viene mostrato come tooltip.
